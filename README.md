@@ -8,7 +8,7 @@ _可复用、可组合、开箱即用的 Agent 技能集合_
 
 <br/>
 
-[![Skills](https://img.shields.io/badge/skills-3-4E5963?style=flat-square)](#-技能目录)
+[![Skills](https://img.shields.io/badge/skills-4-4E5963?style=flat-square)](#-技能目录)
 [![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)](#)
 [![R](https://img.shields.io/badge/R-276DC3?style=flat-square&logo=r&logoColor=white)](#)
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](#-许可)
@@ -36,6 +36,7 @@ _可复用、可组合、开箱即用的 Agent 技能集合_
 | [**geo-viz**](skills/geo-viz) | 把栅格数据（GeoTIFF）渲染成出版级中国地图，自动带南海九段线 + 小地图、Nature 级配色、600dpi 透明 PNG + 矢量 PDF | Python / R | ✅ 稳定 |
 | [**gbif-occ**](skills/gbif-occ) | 从 GBIF 大规模下载物种出现记录：把任意类群（含「鱼类」这类非单一节点的并系群）解析为完整 taxonKey、核查分类学全覆盖、异步全量下载并留存 DOI，出数据展示/分析图，附中国四地淡水鱼一键预设 | R | ✅ 稳定 |
 | [**minimal-scientific-slides**](skills/minimal-scientific-slides) | 学术汇报 PPT 的**内容 + 版式 + 复核**体系：论证先行式标题（ghost deck test）、白底黑字、中文黑体 / 西文 Arial、图占 75% 版面、面板字母 + 规范来源行、中英双语讲稿备注，附自动化断言与四轮目视复核清单 | 文档规范 | ✅ 稳定 |
+| [**serif-academic-deck**](skills/serif-academic-deck) | 数据清点型学术汇报的**衬线克制版式**：全文 Times New Roman、单一藏蓝 + 灰阶层级、发丝线表格替代卡片、固定右栏大数字、无顶栏无页码无装饰；常数量自真实汇报稿，附可复用构建库与双向审计脚本 | Python / 文档规范 | ✅ 稳定 |
 
 <sub>更多技能开发中，见 [路线图](#-路线图)。</sub>
 
@@ -164,6 +165,57 @@ cat skills/minimal-scientific-slides/references/style-spec.md
 
 ---
 
+## ⭐ 精选：serif-academic-deck
+
+> 当汇报的内容是一份「清点」而不是一个「论证」时，换一套更克制的版式。
+
+`minimal-scientific-slides` 管的是「把证据讲成一场报告」；这个技能管另一半场合 —— 有多少、怎么分布、由什么构成。这类页面里标题**就该是主题标签**（`Climate variables`），而不是结论句；读者事后还会回来翻，所以它的第一属性是**可查**，不是**可被说服**。两个技能是互补的，但**不能混用在同一份稿子里**。
+
+它的常数不是凭感觉定的：拿一份 24 页的真实汇报稿逐形状、逐文本 run 量出来 —— 全文 202 个 run 只有一个字体，41 pt 出现 23 次，左锚点 72 px 出现 29 次。技能里连「为什么是 41 而不是 40」都写了出处。
+
+<div align="center">
+
+| 层次 | 管什么 | 关键文件 |
+|---|---|---|
+| **语体层** | 清点型 / 论证型的分野，标题该是标签还是结论 | `SKILL.md` §When to use |
+| **版式层** | 字号阶梯、四色 + 两项配额、六锚点网格、发丝线表格规范 | `references/style-spec.md` |
+| **页面层** | 七种页面家族及其精确几何、各自最容易坏在哪 | `references/layout-families.md` |
+| **实施层** | 可复用构建库 + 双向审计（`.pptx` 查字体色值，`.pdf` 查碰撞越界） | `scripts/` |
+
+</div>
+
+**几条被反复验证的规则**
+
+- 🅰 **单一字体** —— 全文 Times New Roman，零例外；Arial 只允许出现在「机器标识」列（数据集键、字段名），且退一级、用 `#2D5D89`
+- 📏 **41 pt 就是标题** —— 不是 40，不是 44。41 pt 挤不下的标题是**太长**，改词不改字号
+- 🚫 **没有任何装饰** —— 无顶栏、无页脚、无页码、无卡片、无圆角、无阴影；页面上唯一的非文字痕迹是承载表格结构的发丝线
+- 🧮 **数字必须能自证** —— 一个计数要能从旁边写的构成算出来（`461 × 8 × 5 = 18,440`），合计要等于上面各行之和
+- 🔍 **不许靠肉眼判断碰撞** —— 渲染图有缩放，6 px 的重叠在一档缩放下像空隙、在另一档像丢了个空格。用坐标量
+- 🩹 **修正而不是照搬** —— 参考稿本身有 3 处缺陷（右栏 x 漂移、4 个近似色、6 处越右边距），技能里全部改掉并写明原因
+
+**快速上手**
+
+```bash
+# 先判语体，再谈版式
+cat skills/serif-academic-deck/SKILL.md
+
+# 用构建库（常量已内置，只传内容）
+python -c "import sys; sys.path.insert(0,'skills/serif-academic-deck/scripts'); from deckkit import Deck; print(Deck.RAIL)"
+
+# 双向审计
+python skills/serif-academic-deck/scripts/audit_deck.py deck.pptx
+python skills/serif-academic-deck/scripts/audit_deck.py out/deck.pdf
+
+# 冒烟测试（占位内容构建 + 双向审计）
+python skills/serif-academic-deck/tests/test_smoke.py     # RESULT: PASS
+```
+
+> 该技能为**内容无关**的版式体系：常数量自真实汇报稿，但不含其任何内容、数据、图件或措辞；
+> 示例与冒烟测试全部使用 `[Group]` / `[Count]` 一类占位符。
+> 源实例本身归档在 [`archive/2026-09-10-academic-deck/`](archive/2026-09-10-academic-deck)。
+
+---
+
 ## 🗂 仓库结构
 
 ```
@@ -176,21 +228,31 @@ Very/
 │   │   ├── references/         配色键与地类定义
 │   │   ├── examples/           实测示例图（真实数据渲染结果）
 │   │   └── tests/              自包含冒烟测试
-│   └── gbif-occ/               GBIF 物种出现记录下载
-│       ├── SKILL.md            技能说明（能力 / CLI / 原理）
-│       ├── scripts/            resolve_keys / verify_coverage / download / filter_habitat / visualize / run_preset / common
-│       ├── assets/china/       内置合规中国底图（省界 / 九段线，WGS-84）
-│       ├── presets/            旗舰预设（中国四地淡水鱼）
-│       ├── references/         GBIF 知识与坑位
-│       ├── examples/           真实产物（taxonKey / 引用 DOI / 出现样本 / 实测图 figures/）
-│       └── tests/              自包含冒烟测试
-│   └── minimal-scientific-slides/   学术汇报 PPT 的内容 + 版式 + 复核体系
-│       ├── SKILL.md            主说明（workflow / 不可违背的版式规则）
+│   ├── gbif-occ/               GBIF 物种出现记录下载
+│   │   ├── SKILL.md            技能说明（能力 / CLI / 原理）
+│   │   ├── scripts/            resolve_keys / verify_coverage / download / filter_habitat / visualize / run_preset / common
+│   │   ├── assets/china/       内置合规中国底图（省界 / 九段线，WGS-84）
+│   │   ├── presets/            旗舰预设（中国四地淡水鱼）
+│   │   ├── references/         GBIF 知识与坑位
+│   │   ├── examples/           真实产物（taxonKey / 引用 DOI / 出现样本 / 实测图 figures/）
+│   │   └── tests/              自包含冒烟测试
+│   ├── minimal-scientific-slides/   学术汇报 PPT 的内容 + 版式 + 复核体系
+│   │   ├── SKILL.md            主说明（workflow / 不可违背的版式规则）
+│   │   ├── agents/             openai.yaml
+│   │   ├── references/         argument-and-titles（论证与标题）
+│   │   │                       style-spec（基线网格 / 版面家族 / 字体色板 / QA 清单）
+│   │   │                       visual-review（四轮目视复核）
+│   │   └── tests/              （暂无；规范类技能以 QA 清单代替冒烟测试）
+│   └── serif-academic-deck/    数据清点型学术汇报的衬线克制版式
+│       ├── SKILL.md            主说明（语体判据 / workflow / 五条不可违背规则）
 │       ├── agents/             openai.yaml
-│       ├── references/         argument-and-titles（论证与标题）
-│       │                       style-spec（基线网格 / 版面家族 / 字体色板 / QA 清单）
-│       │                       visual-review（四轮目视复核）
-│       └── tests/              （暂无；规范类技能以 QA 清单代替冒烟测试）
+│       ├── scripts/            deckkit（构建库）/ audit_deck（版式与排版审计）
+│       ├── references/         style-spec（画布 / 字号 / 色板 / 网格 / 表格规范）
+│       │                       layout-families（七种页面家族）
+│       │                       qa-checklist（自动检查 / 六个实现陷阱 / 三轮目视）
+│       └── tests/              test_smoke.py（占位内容构建 + 双向审计）
+├── archive/                    源实例归档（保存资产，不作为技能运行）
+│   └── 2026-09-10-academic-deck/    参考 PPT + PDF 渲染 + 双语讲稿 + SHA-256 清单
 ├── .gitignore
 └── README.md
 ```
@@ -210,8 +272,9 @@ Very/
    ```
 4. **运行脚本 / 跑测试** 验证环境：
    ```bash
-   python skills/geo-viz/tests/test_render.py     # RESULT: PASS
-   Rscript skills/gbif-occ/tests/test_smoke.R     # RESULT: PASS
+   python skills/geo-viz/tests/test_render.py             # RESULT: PASS
+   Rscript skills/gbif-occ/tests/test_smoke.R             # RESULT: PASS
+   python skills/serif-academic-deck/tests/test_smoke.py  # RESULT: PASS
    ```
 
 ---
@@ -232,7 +295,9 @@ Very/
 - [x] `geo-viz` — 中国栅格地图渲染（Python + R）
 - [x] `gbif-occ` — GBIF 物种出现记录大规模下载、分类学覆盖核查与数据可视化（R）
 - [x] `minimal-scientific-slides` — 学术汇报 PPT 的论证结构、版式规范与复核体系（文档规范）
+- [x] `serif-academic-deck` — 数据清点型学术汇报的衬线版式、构建库与双向审计（Python / 文档规范）
 - [ ] `minimal-scientific-slides` 补 `examples/` 与 `tests/`（当前以 QA 清单代替冒烟测试）
+- [ ] `serif-academic-deck` 补 `examples/`（用占位内容渲染一组七种页面家族的实测图）
 - [ ] 更多科研可视化技能（时序、多面板拼图、专题制图模板）
 - [ ] 数据处理 / 自动化工作流类技能
 - [ ] 技能索引与统一调用入口
