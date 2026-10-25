@@ -1,0 +1,647 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/y5wne50z",
+    "id": "y5wne50z",
+    "slide": 18,
+    "layoutId": "/ppt/slideLayouts/slideLayout1.xml",
+    "layoutName": "Title Slide",
+    "layoutType": "title",
+    "masterLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+    "masterLayoutName": "Master",
+    "backgroundColor": "#FFFFFF",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "theme": {
+    "colorSchemeName": "ChatGPT",
+    "colors": {
+      "accent1": "#156082",
+      "accent2": "#E97132",
+      "accent3": "#196B24",
+      "accent4": "#0F9ED5",
+      "accent5": "#A02B93",
+      "accent6": "#4EA72E",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#0E2841",
+      "lt2": "#E8E8E8",
+      "hlink": "#467886",
+      "folHlink": "#96607D"
+    },
+    "fontScheme": {
+      "name": "Office",
+      "majorFont": {
+        "latinTypeface": "Calibri Light",
+        "eastAsianTypeface": "Calibri Light",
+        "complexScriptTypeface": "Calibri Light"
+      },
+      "minorFont": {
+        "latinTypeface": "Calibri",
+        "eastAsianTypeface": "Calibri",
+        "complexScriptTypeface": "Calibri"
+      }
+    },
+    "typefaces": [
+      "Calibri",
+      "Calibri Light"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "/ppt/slideLayouts/slideLayout1.xml",
+      "name": "Title Slide",
+      "type": "title",
+      "parentLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+      "elements": []
+    },
+    {
+      "scope": "master",
+      "id": "/ppt/slideMasters/slideMaster1.xml",
+      "name": "Master",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/wrelszu9",
+      "id": "2",
+      "bbox": [
+        72,
+        55,
+        1136,
+        62
+      ],
+      "geometry": "rect",
+      "text": "Four questions turn the dataset into a river-fish study.",
+      "textPreview": "Four questions turn the dataset into a river-fish study.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Four questions turn the dataset into a river-fish study."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Four questions turn the dataset into a river-fish study.",
+          "lineSpacingPercent": 100000,
+          "resolvedTextStyle": {
+            "fontSize": 38,
+            "color": "#173B5F",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Four questions turn the dataset into a river-fish study.",
+              "fontSize": 38,
+              "color": "#173B5F",
+              "bold": true
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/hsn2l4bu",
+      "id": "3",
+      "bbox": [
+        72,
+        150,
+        300,
+        34
+      ],
+      "geometry": "rect",
+      "text": "Distribution and exposure",
+      "textPreview": "Distribution and exposure",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Distribution and exposure"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Distribution and exposure",
+          "lineSpacingPercent": 112000,
+          "resolvedTextStyle": {
+            "fontSize": 24,
+            "color": "#2D5D89",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Distribution and exposure",
+              "fontSize": 24,
+              "color": "#2D5D89",
+              "bold": true
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/itw3upcf",
+      "id": "4",
+      "bbox": [
+        72,
+        205,
+        410,
+        230
+      ],
+      "geometry": "rect",
+      "text": "Q1  Where do suitability shifts and extreme exposure diverge?\n\nQ2  Which matters more: mean climate, extremes, flow or water temperature?",
+      "textPreview": "Q1  Where do suitability shifts and extreme exposure diverge? |  | Q2  Which matters more: mean climate, extremes, flow or water temperat...",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 7,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Q1  Where do suitability shifts"
+          },
+          {
+            "index": 2,
+            "text": "and extreme exposure"
+          },
+          {
+            "index": 3,
+            "text": "diverge?"
+          },
+          {
+            "index": 4,
+            "text": ""
+          },
+          {
+            "index": 5,
+            "text": "Q2  Which matters more:"
+          },
+          {
+            "index": 6,
+            "text": "mean climate, extremes, flow"
+          },
+          {
+            "index": 7,
+            "text": "or water temperature?"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Q1  Where do suitability shifts and extreme exposure diverge?",
+          "lineSpacingPercent": 105000,
+          "resolvedTextStyle": {
+            "fontSize": 31,
+            "color": "#173B5F",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Q1  Where do suitability shifts and extreme exposure diverge?",
+              "fontSize": 31,
+              "color": "#173B5F",
+              "bold": true
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        },
+        {
+          "index": 3,
+          "text": "Q2  Which matters more: mean climate, extremes, flow or water temperature?",
+          "lineSpacingPercent": 105000,
+          "resolvedTextStyle": {
+            "fontSize": 31,
+            "color": "#173B5F",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Q2  Which matters more: mean climate, extremes, flow or water temperature?",
+              "fontSize": 31,
+              "color": "#173B5F",
+              "bold": true
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/je5knut0",
+      "id": "5",
+      "bbox": [
+        72,
+        500,
+        400,
+        62
+      ],
+      "geometry": "rect",
+      "text": "Outputs: contraction, expansion, refugia and novel exposure.",
+      "textPreview": "Outputs: contraction, expansion, refugia and novel exposure.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Outputs: contraction, expansion, refugia and"
+          },
+          {
+            "index": 2,
+            "text": "novel exposure."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Outputs: contraction, expansion, refugia and novel exposure.",
+          "lineSpacingPercent": 112000,
+          "resolvedTextStyle": {
+            "fontSize": 21,
+            "color": "#4B5B68"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Outputs: contraction, expansion, refugia and novel exposure.",
+              "fontSize": 21,
+              "color": "#4B5B68"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 5,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/4felwzu5",
+      "id": "6",
+      "bbox": [
+        72,
+        590,
+        440,
+        72
+      ],
+      "geometry": "rect",
+      "text": "Estimate risk by species and basin, not only nationally.",
+      "textPreview": "Estimate risk by species and basin, not only nationally.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Estimate risk by species and basin, not only nationally."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Estimate risk by species and basin, not only nationally.",
+          "lineSpacingPercent": 108000,
+          "resolvedTextStyle": {
+            "fontSize": 18,
+            "color": "#4B5B68"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Estimate risk by species and basin, not only nationally.",
+              "fontSize": 18,
+              "color": "#4B5B68"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 6,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/5gnmp4bq",
+      "id": "7",
+      "bbox": [
+        560,
+        150,
+        450,
+        34
+      ],
+      "geometry": "rect",
+      "text": "Connectivity and priority",
+      "textPreview": "Connectivity and priority",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Connectivity and priority"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Connectivity and priority",
+          "lineSpacingPercent": 112000,
+          "resolvedTextStyle": {
+            "fontSize": 24,
+            "color": "#2D5D89",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Connectivity and priority",
+              "fontSize": 24,
+              "color": "#2D5D89",
+              "bold": true
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 7,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/6hw3y9sb",
+      "id": "8",
+      "bbox": [
+        560,
+        205,
+        580,
+        310
+      ],
+      "geometry": "rect",
+      "text": "Q3  Do dams and basin boundaries block access to future suitable reaches?\n\nQ4  Which species and basins combine high exposure, low accessibility and low certainty?",
+      "textPreview": "Q3  Do dams and basin boundaries block access to future suitable reaches? |  | Q4  Which species and basins combine high exposure, low ac...",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 5,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Q3  Do dams and basin boundaries block access to future"
+          },
+          {
+            "index": 2,
+            "text": "suitable reaches?"
+          },
+          {
+            "index": 3,
+            "text": ""
+          },
+          {
+            "index": 4,
+            "text": "Q4  Which species and basins combine high exposure, low"
+          },
+          {
+            "index": 5,
+            "text": "accessibility and low certainty?"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Q3  Do dams and basin boundaries block access to future suitable reaches?",
+          "lineSpacingPercent": 116000,
+          "resolvedTextStyle": {
+            "fontSize": 23,
+            "color": "#15212B"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Q3  Do dams and basin boundaries block access to future suitable reaches?",
+              "fontSize": 23,
+              "color": "#15212B"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        },
+        {
+          "index": 3,
+          "text": "Q4  Which species and basins combine high exposure, low accessibility and low certainty?",
+          "lineSpacingPercent": 116000,
+          "resolvedTextStyle": {
+            "fontSize": 23,
+            "color": "#15212B"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Q4  Which species and basins combine high exposure, low accessibility and low certainty?",
+              "fontSize": 23,
+              "color": "#15212B"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 8,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/rip4retw",
+      "id": "9",
+      "bbox": [
+        560,
+        570,
+        590,
+        40
+      ],
+      "geometry": "rect",
+      "text": "These questions go beyond simply running N-SDM on China.",
+      "textPreview": "These questions go beyond simply running N-SDM on China.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "These questions go beyond simply running N-SDM on China."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "These questions go beyond simply running N-SDM on China.",
+          "lineSpacingPercent": 112000,
+          "resolvedTextStyle": {
+            "fontSize": 20,
+            "color": "#4B5B68"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "These questions go beyond simply running N-SDM on China.",
+              "fontSize": 20,
+              "color": "#4B5B68"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    }
+  ],
+  "composeRuns": []
+}

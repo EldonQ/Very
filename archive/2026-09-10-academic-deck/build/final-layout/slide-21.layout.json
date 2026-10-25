@@ -1,0 +1,731 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/m1wvqtk3",
+    "id": "m1wvqtk3",
+    "slide": 21,
+    "layoutId": "/ppt/slideLayouts/slideLayout1.xml",
+    "layoutName": "Title Slide",
+    "layoutType": "title",
+    "masterLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+    "masterLayoutName": "Master",
+    "backgroundColor": "#FFFFFF",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "theme": {
+    "colorSchemeName": "ChatGPT",
+    "colors": {
+      "accent1": "#156082",
+      "accent2": "#E97132",
+      "accent3": "#196B24",
+      "accent4": "#0F9ED5",
+      "accent5": "#A02B93",
+      "accent6": "#4EA72E",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#0E2841",
+      "lt2": "#E8E8E8",
+      "hlink": "#467886",
+      "folHlink": "#96607D"
+    },
+    "fontScheme": {
+      "name": "Office",
+      "majorFont": {
+        "latinTypeface": "Calibri Light",
+        "eastAsianTypeface": "Calibri Light",
+        "complexScriptTypeface": "Calibri Light"
+      },
+      "minorFont": {
+        "latinTypeface": "Calibri",
+        "eastAsianTypeface": "Calibri",
+        "complexScriptTypeface": "Calibri"
+      }
+    },
+    "typefaces": [
+      "Calibri",
+      "Calibri Light"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "/ppt/slideLayouts/slideLayout1.xml",
+      "name": "Title Slide",
+      "type": "title",
+      "parentLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+      "elements": []
+    },
+    {
+      "scope": "master",
+      "id": "/ppt/slideMasters/slideMaster1.xml",
+      "name": "Master",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/1gbmxs7a",
+      "id": "2",
+      "bbox": [
+        72,
+        55,
+        1136,
+        62
+      ],
+      "geometry": "rect",
+      "text": "Flow, temperature and connectivity are decisive.",
+      "textPreview": "Flow, temperature and connectivity are decisive.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Flow, temperature and connectivity are decisive."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Flow, temperature and connectivity are decisive.",
+          "lineSpacingPercent": 100000,
+          "resolvedTextStyle": {
+            "fontSize": 38,
+            "color": "#173B5F",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Flow, temperature and connectivity are decisive.",
+              "fontSize": 38,
+              "color": "#173B5F",
+              "bold": true
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/0f2lon6p",
+      "id": "3",
+      "bbox": [
+        72,
+        150,
+        300,
+        34
+      ],
+      "geometry": "rect",
+      "text": "Priority 1–2",
+      "textPreview": "Priority 1–2",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Priority 1–2"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Priority 1–2",
+          "lineSpacingPercent": 112000,
+          "resolvedTextStyle": {
+            "fontSize": 24,
+            "color": "#2D5D89",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Priority 1–2",
+              "fontSize": 24,
+              "color": "#2D5D89",
+              "bold": true
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ra9kryp8",
+      "id": "4",
+      "bbox": [
+        72,
+        205,
+        410,
+        230
+      ],
+      "geometry": "rect",
+      "text": "1  Daily discharge: GloFAS\n   1979–present; derive flow extremes\n\n2  Future discharge: ISIMIP / CMIP6\n   multi-model hydrology",
+      "textPreview": "1  Daily discharge: GloFAS |    1979–present; derive flow extremes |  | 2  Future discharge: ISIMIP / CMIP6 |    multi-model hydrology",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 7,
+        "lines": [
+          {
+            "index": 1,
+            "text": "1  Daily discharge: GloFAS"
+          },
+          {
+            "index": 2,
+            "text": "   1979–present; derive flow"
+          },
+          {
+            "index": 3,
+            "text": "extremes"
+          },
+          {
+            "index": 4,
+            "text": ""
+          },
+          {
+            "index": 5,
+            "text": "2  Future discharge: ISIMIP /"
+          },
+          {
+            "index": 6,
+            "text": "CMIP6"
+          },
+          {
+            "index": 7,
+            "text": "   multi-model hydrology"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "1  Daily discharge: GloFAS",
+          "lineSpacingPercent": 105000,
+          "resolvedTextStyle": {
+            "fontSize": 31,
+            "color": "#173B5F",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "1  Daily discharge: GloFAS",
+              "fontSize": 31,
+              "color": "#173B5F",
+              "bold": true
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "   1979–present; derive flow extremes",
+          "lineSpacingPercent": 105000,
+          "resolvedTextStyle": {
+            "fontSize": 31,
+            "color": "#173B5F",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "   1979–present; derive flow extremes",
+              "fontSize": 31,
+              "color": "#173B5F",
+              "bold": true
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        },
+        {
+          "index": 4,
+          "text": "2  Future discharge: ISIMIP / CMIP6",
+          "lineSpacingPercent": 105000,
+          "resolvedTextStyle": {
+            "fontSize": 31,
+            "color": "#173B5F",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "2  Future discharge: ISIMIP / CMIP6",
+              "fontSize": 31,
+              "color": "#173B5F",
+              "bold": true
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        },
+        {
+          "index": 5,
+          "text": "   multi-model hydrology",
+          "lineSpacingPercent": 105000,
+          "resolvedTextStyle": {
+            "fontSize": 31,
+            "color": "#173B5F",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "   multi-model hydrology",
+              "fontSize": 31,
+              "color": "#173B5F",
+              "bold": true
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/qp03yt8n",
+      "id": "5",
+      "bbox": [
+        72,
+        500,
+        400,
+        62
+      ],
+      "geometry": "rect",
+      "text": "Validate or bias-correct with Chinese gauges.",
+      "textPreview": "Validate or bias-correct with Chinese gauges.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Validate or bias-correct with Chinese"
+          },
+          {
+            "index": 2,
+            "text": "gauges."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Validate or bias-correct with Chinese gauges.",
+          "lineSpacingPercent": 112000,
+          "resolvedTextStyle": {
+            "fontSize": 21,
+            "color": "#4B5B68"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Validate or bias-correct with Chinese gauges.",
+              "fontSize": 21,
+              "color": "#4B5B68"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 5,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/dcb2t87y",
+      "id": "6",
+      "bbox": [
+        72,
+        590,
+        440,
+        72
+      ],
+      "geometry": "rect",
+      "text": "Keep hydrological-model and GCM uncertainty.",
+      "textPreview": "Keep hydrological-model and GCM uncertainty.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Keep hydrological-model and GCM uncertainty."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Keep hydrological-model and GCM uncertainty.",
+          "lineSpacingPercent": 108000,
+          "resolvedTextStyle": {
+            "fontSize": 18,
+            "color": "#4B5B68"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Keep hydrological-model and GCM uncertainty.",
+              "fontSize": 18,
+              "color": "#4B5B68"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 6,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/sb2lk36t",
+      "id": "7",
+      "bbox": [
+        560,
+        150,
+        450,
+        34
+      ],
+      "geometry": "rect",
+      "text": "Priority 3",
+      "textPreview": "Priority 3",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Priority 3"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Priority 3",
+          "lineSpacingPercent": 112000,
+          "resolvedTextStyle": {
+            "fontSize": 24,
+            "color": "#2D5D89",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Priority 3",
+              "fontSize": 24,
+              "color": "#2D5D89",
+              "bold": true
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 7,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/b6d432pc",
+      "id": "8",
+      "bbox": [
+        560,
+        205,
+        580,
+        310
+      ],
+      "geometry": "rect",
+      "text": "3  River temperature + barriers\n\nwater-temperature observations/model\ndam location, year, capacity, operation\npassability and river-network direction",
+      "textPreview": "3  River temperature + barriers |  | water-temperature observations/model | dam location, year, capacity, operation | passability and riv...",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 5,
+        "lines": [
+          {
+            "index": 1,
+            "text": "3  River temperature + barriers"
+          },
+          {
+            "index": 2,
+            "text": ""
+          },
+          {
+            "index": 3,
+            "text": "water-temperature observations/model"
+          },
+          {
+            "index": 4,
+            "text": "dam location, year, capacity, operation"
+          },
+          {
+            "index": 5,
+            "text": "passability and river-network direction"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "3  River temperature + barriers",
+          "lineSpacingPercent": 116000,
+          "resolvedTextStyle": {
+            "fontSize": 23,
+            "color": "#15212B"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "3  River temperature + barriers",
+              "fontSize": 23,
+              "color": "#15212B"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        },
+        {
+          "index": 3,
+          "text": "water-temperature observations/model",
+          "lineSpacingPercent": 116000,
+          "resolvedTextStyle": {
+            "fontSize": 23,
+            "color": "#15212B"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "water-temperature observations/model",
+              "fontSize": 23,
+              "color": "#15212B"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        },
+        {
+          "index": 4,
+          "text": "dam location, year, capacity, operation",
+          "lineSpacingPercent": 116000,
+          "resolvedTextStyle": {
+            "fontSize": 23,
+            "color": "#15212B"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "dam location, year, capacity, operation",
+              "fontSize": 23,
+              "color": "#15212B"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        },
+        {
+          "index": 5,
+          "text": "passability and river-network direction",
+          "lineSpacingPercent": 116000,
+          "resolvedTextStyle": {
+            "fontSize": 23,
+            "color": "#15212B"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "passability and river-network direction",
+              "fontSize": 23,
+              "color": "#15212B"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 8,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/al43uxor",
+      "id": "9",
+      "bbox": [
+        560,
+        570,
+        590,
+        40
+      ],
+      "geometry": "rect",
+      "text": "ERA5-Land supplies meteorological forcing, not observed river temperature.",
+      "textPreview": "ERA5-Land supplies meteorological forcing, not observed river temperature.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "ERA5-Land supplies meteorological forcing, not observed river"
+          },
+          {
+            "index": 2,
+            "text": "temperature."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "ERA5-Land supplies meteorological forcing, not observed river temperature.",
+          "lineSpacingPercent": 112000,
+          "resolvedTextStyle": {
+            "fontSize": 20,
+            "color": "#4B5B68"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "ERA5-Land supplies meteorological forcing, not observed river temperature.",
+              "fontSize": 20,
+              "color": "#4B5B68"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    }
+  ],
+  "composeRuns": []
+}

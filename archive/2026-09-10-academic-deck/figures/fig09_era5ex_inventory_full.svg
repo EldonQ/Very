@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='532.80pt' height='338.40pt' viewBox='0 0 532.80 338.40'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw1MzIuODB8MC4wMHwzMzguNDA='>
+    <rect x='0.00' y='0.00' width='532.80' height='338.40' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw1MzIuODB8MC4wMHwzMzguNDA=)'>
+<rect x='0.00' y='0.00' width='532.80' height='338.40' style='stroke-width: 1.36; stroke: #FFFFFF; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='cpMTQ0LjQ4fDUwNC45MHw3Ljk3fDI5My43Nw=='>
+    <rect x='144.48' y='7.97' width='360.43' height='285.80' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMTQ0LjQ4fDUwNC45MHw3Ljk3fDI5My43Nw==)'>
+<rect x='144.48' y='7.97' width='360.43' height='285.80' style='stroke-width: 1.36; stroke: none; fill: #FFFFFF;' />
+<rect x='144.48' y='251.82' width='313.41' height='28.58' style='stroke-width: 1.36; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #E4771B;' />
+<rect x='144.48' y='205.72' width='313.41' height='28.58' style='stroke-width: 1.36; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4D89B3;' />
+<rect x='144.48' y='159.63' width='235.06' height='28.58' style='stroke-width: 1.36; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4D89B3;' />
+<rect x='144.48' y='113.53' width='195.88' height='28.58' style='stroke-width: 1.36; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4D89B3;' />
+<rect x='144.48' y='67.43' width='195.88' height='28.58' style='stroke-width: 1.36; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4D89B3;' />
+<rect x='144.48' y='21.34' width='78.35' height='28.58' style='stroke-width: 1.36; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4D89B3;' />
+<text x='461.45' y='271.20' style='font-size: 14.23px; font-weight: bold;fill: #173E63; font-family: "Arial";' textLength='7.91px' lengthAdjust='spacingAndGlyphs'>8</text>
+<text x='461.45' y='225.11' style='font-size: 14.23px; font-weight: bold;fill: #173E63; font-family: "Arial";' textLength='7.91px' lengthAdjust='spacingAndGlyphs'>8</text>
+<text x='383.10' y='179.01' style='font-size: 14.23px; font-weight: bold;fill: #173E63; font-family: "Arial";' textLength='7.91px' lengthAdjust='spacingAndGlyphs'>6</text>
+<text x='343.92' y='132.91' style='font-size: 14.23px; font-weight: bold;fill: #173E63; font-family: "Arial";' textLength='7.91px' lengthAdjust='spacingAndGlyphs'>5</text>
+<text x='343.92' y='86.82' style='font-size: 14.23px; font-weight: bold;fill: #173E63; font-family: "Arial";' textLength='7.91px' lengthAdjust='spacingAndGlyphs'>5</text>
+<text x='226.39' y='40.72' style='font-size: 14.23px; font-weight: bold;fill: #173E63; font-family: "Arial";' textLength='7.91px' lengthAdjust='spacingAndGlyphs'>2</text>
+</g>
+<g clip-path='url(#cpMC4wMHw1MzIuODB8MC4wMHwzMzguNDA=)'>
+<text x='141.69' y='270.77' text-anchor='end' style='font-size: 13.00px;fill: #243442; font-family: "Arial";' textLength='105.55px' lengthAdjust='spacingAndGlyphs'>Compound events</text>
+<text x='141.69' y='224.67' text-anchor='end' style='font-size: 13.00px;fill: #243442; font-family: "Arial";' textLength='133.72px' lengthAdjust='spacingAndGlyphs'>Temperature frequency</text>
+<text x='141.69' y='178.57' text-anchor='end' style='font-size: 13.00px;fill: #243442; font-family: "Arial";' textLength='122.88px' lengthAdjust='spacingAndGlyphs'>Precipitation intensity</text>
+<text x='141.69' y='132.48' text-anchor='end' style='font-size: 13.00px;fill: #243442; font-family: "Arial";' textLength='124.31px' lengthAdjust='spacingAndGlyphs'>Temperature intensity</text>
+<text x='141.69' y='86.38' text-anchor='end' style='font-size: 13.00px;fill: #243442; font-family: "Arial";' textLength='106.72px' lengthAdjust='spacingAndGlyphs'>Wet and dry spells</text>
+<text x='141.69' y='40.28' text-anchor='end' style='font-size: 13.00px;fill: #243442; font-family: "Arial";' textLength='123.61px' lengthAdjust='spacingAndGlyphs'>Temperature duration</text>
+<polyline points='144.48,293.77 504.90,293.77 ' style='stroke-width: 1.36; stroke-linecap: square;' />
+<polyline points='144.48,297.26 144.48,293.77 ' style='stroke-width: 1.36; stroke-linecap: butt;' />
+<polyline points='222.83,297.26 222.83,293.77 ' style='stroke-width: 1.36; stroke-linecap: butt;' />
+<polyline points='301.19,297.26 301.19,293.77 ' style='stroke-width: 1.36; stroke-linecap: butt;' />
+<polyline points='379.54,297.26 379.54,293.77 ' style='stroke-width: 1.36; stroke-linecap: butt;' />
+<polyline points='457.89,297.26 457.89,293.77 ' style='stroke-width: 1.36; stroke-linecap: butt;' />
+<text x='144.48' y='308.06' text-anchor='middle' style='font-size: 11.20px;fill: #536575; font-family: "Arial";' textLength='6.22px' lengthAdjust='spacingAndGlyphs'>0</text>
+<text x='222.83' y='308.06' text-anchor='middle' style='font-size: 11.20px;fill: #536575; font-family: "Arial";' textLength='6.22px' lengthAdjust='spacingAndGlyphs'>2</text>
+<text x='301.19' y='308.06' text-anchor='middle' style='font-size: 11.20px;fill: #536575; font-family: "Arial";' textLength='6.22px' lengthAdjust='spacingAndGlyphs'>4</text>
+<text x='379.54' y='308.06' text-anchor='middle' style='font-size: 11.20px;fill: #536575; font-family: "Arial";' textLength='6.22px' lengthAdjust='spacingAndGlyphs'>6</text>
+<text x='457.89' y='308.06' text-anchor='middle' style='font-size: 11.20px;fill: #536575; font-family: "Arial";' textLength='6.22px' lengthAdjust='spacingAndGlyphs'>8</text>
+<text x='324.69' y='327.69' text-anchor='middle' style='font-size: 13.00px;fill: #536575; font-family: "Arial";' textLength='147.47px' lengthAdjust='spacingAndGlyphs'>Number of annual indices</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,10 @@
+group,start,end,type
+Occurrence training window,1991,2026,window
+Climate baseline,1991,2020,window
+Climate projections,2030,2030,point
+Climate projections,2055,2055,point
+Climate projections,2085,2085,point
+Land-use projections,2030,2030,point
+Land-use projections,2050,2050,point
+Land-use projections,2100,2100,point
+ERA5-EX exposure history,1950,2025,window

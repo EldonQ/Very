@@ -1,0 +1,756 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/nid43ytk",
+    "id": "nid43ytk",
+    "slide": 19,
+    "layoutId": "/ppt/slideLayouts/slideLayout1.xml",
+    "layoutName": "Title Slide",
+    "layoutType": "title",
+    "masterLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+    "masterLayoutName": "Master",
+    "backgroundColor": "#FFFFFF",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "theme": {
+    "colorSchemeName": "ChatGPT",
+    "colors": {
+      "accent1": "#156082",
+      "accent2": "#E97132",
+      "accent3": "#196B24",
+      "accent4": "#0F9ED5",
+      "accent5": "#A02B93",
+      "accent6": "#4EA72E",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#0E2841",
+      "lt2": "#E8E8E8",
+      "hlink": "#467886",
+      "folHlink": "#96607D"
+    },
+    "fontScheme": {
+      "name": "Office",
+      "majorFont": {
+        "latinTypeface": "Calibri Light",
+        "eastAsianTypeface": "Calibri Light",
+        "complexScriptTypeface": "Calibri Light"
+      },
+      "minorFont": {
+        "latinTypeface": "Calibri",
+        "eastAsianTypeface": "Calibri",
+        "complexScriptTypeface": "Calibri"
+      }
+    },
+    "typefaces": [
+      "Calibri",
+      "Calibri Light"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "/ppt/slideLayouts/slideLayout1.xml",
+      "name": "Title Slide",
+      "type": "title",
+      "parentLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+      "elements": []
+    },
+    {
+      "scope": "master",
+      "id": "/ppt/slideMasters/slideMaster1.xml",
+      "name": "Master",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/9gb6xgbi",
+      "id": "2",
+      "bbox": [
+        72,
+        55,
+        1136,
+        62
+      ],
+      "geometry": "rect",
+      "text": "The model must respect time, basins and river connectivity.",
+      "textPreview": "The model must respect time, basins and river connectivity.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "The model must respect time, basins and river connectivity."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "The model must respect time, basins and river connectivity.",
+          "lineSpacingPercent": 100000,
+          "resolvedTextStyle": {
+            "fontSize": 38,
+            "color": "#173B5F",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "The model must respect time, basins and river connectivity.",
+              "fontSize": 38,
+              "color": "#173B5F",
+              "bold": true
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/8v2pobax",
+      "id": "3",
+      "bbox": [
+        72,
+        150,
+        300,
+        34
+      ],
+      "geometry": "rect",
+      "text": "Baseline experiment",
+      "textPreview": "Baseline experiment",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Baseline experiment"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Baseline experiment",
+          "lineSpacingPercent": 112000,
+          "resolvedTextStyle": {
+            "fontSize": 24,
+            "color": "#2D5D89",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Baseline experiment",
+              "fontSize": 24,
+              "color": "#2D5D89",
+              "bold": true
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/vitozqt8",
+      "id": "4",
+      "bbox": [
+        72,
+        205,
+        410,
+        230
+      ],
+      "geometry": "rect",
+      "text": "1991–2020 training\n2030 common climate–LULC scenario\n5–10 contrasting fish species\nriver-network accessible area\nsource-variable screening",
+      "textPreview": "1991–2020 training | 2030 common climate–LULC scenario | 5–10 contrasting fish species | river-network accessible area | source-variable ...",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 6,
+        "lines": [
+          {
+            "index": 1,
+            "text": "1991–2020 training"
+          },
+          {
+            "index": 2,
+            "text": "2030 common climate–LULC"
+          },
+          {
+            "index": 3,
+            "text": "scenario"
+          },
+          {
+            "index": 4,
+            "text": "5–10 contrasting fish species"
+          },
+          {
+            "index": 5,
+            "text": "river-network accessible area"
+          },
+          {
+            "index": 6,
+            "text": "source-variable screening"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "1991–2020 training",
+          "lineSpacingPercent": 105000,
+          "resolvedTextStyle": {
+            "fontSize": 31,
+            "color": "#173B5F",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "1991–2020 training",
+              "fontSize": 31,
+              "color": "#173B5F",
+              "bold": true
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "2030 common climate–LULC scenario",
+          "lineSpacingPercent": 105000,
+          "resolvedTextStyle": {
+            "fontSize": 31,
+            "color": "#173B5F",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "2030 common climate–LULC scenario",
+              "fontSize": 31,
+              "color": "#173B5F",
+              "bold": true
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        },
+        {
+          "index": 3,
+          "text": "5–10 contrasting fish species",
+          "lineSpacingPercent": 105000,
+          "resolvedTextStyle": {
+            "fontSize": 31,
+            "color": "#173B5F",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "5–10 contrasting fish species",
+              "fontSize": 31,
+              "color": "#173B5F",
+              "bold": true
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        },
+        {
+          "index": 4,
+          "text": "river-network accessible area",
+          "lineSpacingPercent": 105000,
+          "resolvedTextStyle": {
+            "fontSize": 31,
+            "color": "#173B5F",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "river-network accessible area",
+              "fontSize": 31,
+              "color": "#173B5F",
+              "bold": true
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        },
+        {
+          "index": 5,
+          "text": "source-variable screening",
+          "lineSpacingPercent": 105000,
+          "resolvedTextStyle": {
+            "fontSize": 31,
+            "color": "#173B5F",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "source-variable screening",
+              "fontSize": 31,
+              "color": "#173B5F",
+              "bold": true
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ahk7qls3",
+      "id": "5",
+      "bbox": [
+        72,
+        500,
+        400,
+        62
+      ],
+      "geometry": "rect",
+      "text": "Use N-SDM as the first reproducible baseline.",
+      "textPreview": "Use N-SDM as the first reproducible baseline.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Use N-SDM as the first reproducible"
+          },
+          {
+            "index": 2,
+            "text": "baseline."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Use N-SDM as the first reproducible baseline.",
+          "lineSpacingPercent": 112000,
+          "resolvedTextStyle": {
+            "fontSize": 21,
+            "color": "#4B5B68"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Use N-SDM as the first reproducible baseline.",
+              "fontSize": 21,
+              "color": "#4B5B68"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 5,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/xkbq10be",
+      "id": "6",
+      "bbox": [
+        72,
+        590,
+        440,
+        72
+      ],
+      "geometry": "rect",
+      "text": "Do not select directly among 1,603 derivative layers.",
+      "textPreview": "Do not select directly among 1,603 derivative layers.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Do not select directly among 1,603 derivative layers."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Do not select directly among 1,603 derivative layers.",
+          "lineSpacingPercent": 108000,
+          "resolvedTextStyle": {
+            "fontSize": 18,
+            "color": "#4B5B68"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Do not select directly among 1,603 derivative layers.",
+              "fontSize": 18,
+              "color": "#4B5B68"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 6,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/wj2psvat",
+      "id": "7",
+      "bbox": [
+        560,
+        150,
+        450,
+        34
+      ],
+      "geometry": "rect",
+      "text": "Validation and uncertainty",
+      "textPreview": "Validation and uncertainty",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Validation and uncertainty"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Validation and uncertainty",
+          "lineSpacingPercent": 112000,
+          "resolvedTextStyle": {
+            "fontSize": 24,
+            "color": "#2D5D89",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Validation and uncertainty",
+              "fontSize": 24,
+              "color": "#2D5D89",
+              "bold": true
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 7,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/jmd83atk",
+      "id": "8",
+      "bbox": [
+        560,
+        205,
+        580,
+        310
+      ],
+      "geometry": "rect",
+      "text": "spatial blocks by basin\ntime-block validation\nsampling-bias controls\nalgorithm × GCM × SSP ensembles\nuncertainty maps",
+      "textPreview": "spatial blocks by basin | time-block validation | sampling-bias controls | algorithm × GCM × SSP ensembles | uncertainty maps",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 5,
+        "lines": [
+          {
+            "index": 1,
+            "text": "spatial blocks by basin"
+          },
+          {
+            "index": 2,
+            "text": "time-block validation"
+          },
+          {
+            "index": 3,
+            "text": "sampling-bias controls"
+          },
+          {
+            "index": 4,
+            "text": "algorithm × GCM × SSP ensembles"
+          },
+          {
+            "index": 5,
+            "text": "uncertainty maps"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "spatial blocks by basin",
+          "lineSpacingPercent": 116000,
+          "resolvedTextStyle": {
+            "fontSize": 23,
+            "color": "#15212B"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "spatial blocks by basin",
+              "fontSize": 23,
+              "color": "#15212B"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "time-block validation",
+          "runs": [
+            {
+              "index": 1,
+              "text": "time-block validation"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        },
+        {
+          "index": 3,
+          "text": "sampling-bias controls",
+          "lineSpacingPercent": 116000,
+          "resolvedTextStyle": {
+            "fontSize": 23,
+            "color": "#15212B"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "sampling-bias controls",
+              "fontSize": 23,
+              "color": "#15212B"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        },
+        {
+          "index": 4,
+          "text": "algorithm × GCM × SSP ensembles",
+          "lineSpacingPercent": 116000,
+          "resolvedTextStyle": {
+            "fontSize": 23,
+            "color": "#15212B"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "algorithm × GCM × SSP ensembles",
+              "fontSize": 23,
+              "color": "#15212B"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        },
+        {
+          "index": 5,
+          "text": "uncertainty maps",
+          "lineSpacingPercent": 116000,
+          "resolvedTextStyle": {
+            "fontSize": 23,
+            "color": "#15212B"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "uncertainty maps",
+              "fontSize": 23,
+              "color": "#15212B"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 8,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/il47u5sz",
+      "id": "9",
+      "bbox": [
+        560,
+        570,
+        590,
+        40
+      ],
+      "geometry": "rect",
+      "text": "Presence-only results support prediction, not causal attribution.",
+      "textPreview": "Presence-only results support prediction, not causal attribution.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Presence-only results support prediction, not causal attribution."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Presence-only results support prediction, not causal attribution.",
+          "lineSpacingPercent": 112000,
+          "resolvedTextStyle": {
+            "fontSize": 20,
+            "color": "#4B5B68"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Presence-only results support prediction, not causal attribution.",
+              "fontSize": 20,
+              "color": "#4B5B68"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    }
+  ],
+  "composeRuns": []
+}

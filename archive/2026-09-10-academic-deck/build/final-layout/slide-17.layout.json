@@ -1,0 +1,477 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/14bup87q",
+    "id": "14bup87q",
+    "slide": 17,
+    "layoutId": "/ppt/slideLayouts/slideLayout1.xml",
+    "layoutName": "Title Slide",
+    "layoutType": "title",
+    "masterLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+    "masterLayoutName": "Master",
+    "backgroundColor": "#FFFFFF",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "theme": {
+    "colorSchemeName": "ChatGPT",
+    "colors": {
+      "accent1": "#156082",
+      "accent2": "#E97132",
+      "accent3": "#196B24",
+      "accent4": "#0F9ED5",
+      "accent5": "#A02B93",
+      "accent6": "#4EA72E",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#0E2841",
+      "lt2": "#E8E8E8",
+      "hlink": "#467886",
+      "folHlink": "#96607D"
+    },
+    "fontScheme": {
+      "name": "Office",
+      "majorFont": {
+        "latinTypeface": "Calibri Light",
+        "eastAsianTypeface": "Calibri Light",
+        "complexScriptTypeface": "Calibri Light"
+      },
+      "minorFont": {
+        "latinTypeface": "Calibri",
+        "eastAsianTypeface": "Calibri",
+        "complexScriptTypeface": "Calibri"
+      }
+    },
+    "typefaces": [
+      "Calibri",
+      "Calibri Light"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "/ppt/slideLayouts/slideLayout1.xml",
+      "name": "Title Slide",
+      "type": "title",
+      "parentLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+      "elements": []
+    },
+    {
+      "scope": "master",
+      "id": "/ppt/slideMasters/slideMaster1.xml",
+      "name": "Master",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/1c7e50ni",
+      "id": "2",
+      "bbox": [
+        72,
+        55,
+        1136,
+        62
+      ],
+      "geometry": "rect",
+      "text": "Antoine's global data can strengthen taxonomy and range context.",
+      "textPreview": "Antoine's global data can strengthen taxonomy and range context.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Antoine's global data can strengthen taxonomy and range context."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Antoine's global data can strengthen taxonomy and range context.",
+          "lineSpacingPercent": 100000,
+          "resolvedTextStyle": {
+            "fontSize": 38,
+            "color": "#173B5F",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Antoine's global data can strengthen taxonomy and range context.",
+              "fontSize": 38,
+              "color": "#173B5F",
+              "bold": true
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/rm5czq50",
+      "id": "4",
+      "bbox": [
+        790,
+        152,
+        350,
+        72
+      ],
+      "geometry": "rect",
+      "text": "1.21M",
+      "textPreview": "1.21M",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "1.21M"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "1.21M",
+          "lineSpacingPercent": 112000,
+          "resolvedTextStyle": {
+            "fontSize": 56,
+            "color": "#173B5F",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "1.21M",
+              "fontSize": 56,
+              "color": "#173B5F",
+              "bold": true
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/6lwvql4v",
+      "id": "5",
+      "bbox": [
+        794,
+        225,
+        350,
+        30
+      ],
+      "geometry": "rect",
+      "text": "species-level rows",
+      "textPreview": "species-level rows",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "species-level rows"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "species-level rows",
+          "lineSpacingPercent": 112000,
+          "resolvedTextStyle": {
+            "fontSize": 24,
+            "color": "#4B5B68"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "species-level rows",
+              "fontSize": 24,
+              "color": "#4B5B68"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/t8ne10n6",
+      "id": "6",
+      "bbox": [
+        794,
+        300,
+        390,
+        160
+      ],
+      "geometry": "rect",
+      "text": "1.010B retained entries\n2.856B source records\n1990–2026 summary\n≈ 100 GB full dataset",
+      "textPreview": "1.010B retained entries | 2.856B source records | 1990–2026 summary | ≈ 100 GB full dataset",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 4,
+        "lines": [
+          {
+            "index": 1,
+            "text": "1.010B retained entries"
+          },
+          {
+            "index": 2,
+            "text": "2.856B source records"
+          },
+          {
+            "index": 3,
+            "text": "1990–2026 summary"
+          },
+          {
+            "index": 4,
+            "text": "≈ 100 GB full dataset"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "1.010B retained entries",
+          "lineSpacingPercent": 112000,
+          "resolvedTextStyle": {
+            "fontSize": 22,
+            "color": "#15212B"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "1.010B retained entries",
+              "fontSize": 22,
+              "color": "#15212B"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "2.856B source records",
+          "lineSpacingPercent": 112000,
+          "resolvedTextStyle": {
+            "fontSize": 22,
+            "color": "#15212B"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "2.856B source records",
+              "fontSize": 22,
+              "color": "#15212B"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        },
+        {
+          "index": 3,
+          "text": "1990–2026 summary",
+          "lineSpacingPercent": 112000,
+          "resolvedTextStyle": {
+            "fontSize": 22,
+            "color": "#15212B"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "1990–2026 summary",
+              "fontSize": 22,
+              "color": "#15212B"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        },
+        {
+          "index": 4,
+          "text": "≈ 100 GB full dataset",
+          "lineSpacingPercent": 112000,
+          "resolvedTextStyle": {
+            "fontSize": 22,
+            "color": "#15212B"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "≈ 100 GB full dataset",
+              "fontSize": 22,
+              "color": "#15212B"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 5,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/snedsvml",
+      "id": "7",
+      "bbox": [
+        794,
+        496,
+        400,
+        120
+      ],
+      "geometry": "rect",
+      "text": "408/425 China fish names match exactly. Reconcile GBIF keys and synonyms before pooling.",
+      "textPreview": "408/425 China fish names match exactly. Reconcile GBIF keys and synonyms before pooling.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 3,
+        "lines": [
+          {
+            "index": 1,
+            "text": "408/425 China fish names match exactly."
+          },
+          {
+            "index": 2,
+            "text": "Reconcile GBIF keys and synonyms before"
+          },
+          {
+            "index": 3,
+            "text": "pooling."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "408/425 China fish names match exactly. Reconcile GBIF keys and synonyms before pooling.",
+          "lineSpacingPercent": 112000,
+          "resolvedTextStyle": {
+            "fontSize": 20,
+            "color": "#4B5B68"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "408/425 China fish names match exactly. Reconcile GBIF keys and synonyms before pooling.",
+              "fontSize": 20,
+              "color": "#4B5B68"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 6,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/qdkn2t8v",
+      "id": "8",
+      "bbox": [
+        72,
+        161.61,
+        640,
+        426.79
+      ],
+      "alt": "fig03_global_occurrence_connection.png",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "3e057192-62ce-443d-be58-b276df99fb6e",
+        "contentType": "image/png",
+        "byteLength": 429277
+      }
+    }
+  ],
+  "composeRuns": []
+}

@@ -1,0 +1,13 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-09-02T03:13:50.832Z",
+  "workspace": "E:\\CHECO26\\Meeting20260910\\build",
+  "finalPptx": "E:\\CHECO26\\Meeting20260910\\China_river_fish_climate_hydrology.pptx",
+  "starterPptx": "E:\\CHECO26\\Meeting20260910\\build\\template-starter.pptx",
+  "mapPath": "E:\\CHECO26\\Meeting20260910\\build\\template-frame-map.json",
+  "starterLayoutDir": "E:\\CHECO26\\Meeting20260910\\build\\template-starter-layout",
+  "finalLayoutDir": "E:\\CHECO26\\Meeting20260910\\build\\final-layout",
+  "editDir": "E:\\CHECO26\\Meeting20260910\\build",
+  "issueCount": 0,
+  "issues": []
+}

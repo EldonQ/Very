@@ -1,0 +1,9 @@
+theme,layers,datasets,label,share
+anthro,237,3,Human pressure,0.147847785402371
+bioclim,532,3,Climate,0.331877729257642
+dist,17,5,Distance,0.0106051154086089
+hydro,47,1,Hydrography,0.0293200249532127
+lulc,540,1,Land use / cover,0.33686837180287
+soil,196,1,Soil,0.122270742358079
+topo,4,1,Topography,0.00249532127261385
+vege,30,4,Vegetation,0.0187149095446039

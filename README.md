@@ -252,7 +252,7 @@ Very/
 │       │                       qa-checklist（自动检查 / 六个实现陷阱 / 三轮目视）
 │       └── tests/              test_smoke.py（占位内容构建 + 双向审计）
 ├── archive/                    源实例归档（保存资产，不作为技能运行）
-│   └── 2026-09-10-academic-deck/    参考 PPT + PDF 渲染 + 双语讲稿 + SHA-256 清单
+│   └── 2026-09-10-academic-deck/    成品 + 生成链脚本 + 图件 + 表格 + 出图脚本 + 写作背景
 ├── .gitignore
 └── README.md
 ```

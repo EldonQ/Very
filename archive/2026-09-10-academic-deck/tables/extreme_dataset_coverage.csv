@@ -1,0 +1,4 @@
+dataset,start,end,resolution,detail,colour
+ERA5-EX,1950,2025,0.1 deg,34 annual indices,#3977A8
+CETD from ERA5,1951,2022,0.5 deg,7 compound-event types,#2A9D8F
+CETD from CMIP6,1951,2100,1 deg,6 GCMs and 3 SSPs,#D97706

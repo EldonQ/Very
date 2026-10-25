@@ -1,0 +1,4 @@
+Slides 1-23: deleted the inherited small project header at the user's explicit request.
+Slides 2-10, 17, 20: replaced inherited evidence images with verified local charts/maps while preserving the original image frames.
+Slides 14-16, 18-19, 21-22: rewrote inherited two-column text frames; no new decorative primitives were added.
+Slide 23: uses the source opening pattern as a closing synthesis and removes the project header.

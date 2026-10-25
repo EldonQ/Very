@@ -1,0 +1,7 @@
+Source deck: E:\CHECO26\MeetingSpecies\MeetingSpecies.pptx
+Slides inspected: all six source slides and their layout JSON.
+Reusable patterns: slide 1 for opening/closing; slide 3 for one large evidence image plus a right-side evidence summary; slides 2, 4 and 5 for species comparisons; slide 6 for two-column analytical content.
+Typography: Calibri/Calibri Light, dark navy titles, white background, wide margins, flat hierarchy.
+Required deletion: every inherited small CHECO26 header is deleted because the user explicitly prohibited project labels and the name CHECO26.
+No slide numbers, dates, footers, decorative backgrounds, borders or special shapes are introduced.
+All output slides are duplicates of inspected source slides and retain the source deck hierarchy.

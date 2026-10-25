@@ -1,0 +1,885 @@
+{
+  "outputSlides": [
+    {
+      "outputSlide": 1,
+      "sourceSlide": 1,
+      "narrativeRole": "opening thesis",
+      "reuseMode": "duplicate-slide",
+      "editTargets": [
+        {
+          "shapeId": "sh/65g3298r",
+          "action": "delete"
+        },
+        {
+          "shapeId": "sh/547294r6",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/k3yl0zql",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/7qp4be9c",
+          "action": "rewrite"
+        }
+      ]
+    },
+    {
+      "outputSlide": 2,
+      "sourceSlide": 3,
+      "narrativeRole": "environment evidence map",
+      "reuseMode": "duplicate-slide",
+      "editTargets": [
+        {
+          "shapeId": "sh/m5cra54z",
+          "action": "delete"
+        },
+        {
+          "shapeId": "sh/cza94vmx",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/298ryl4v",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/3ah8rqlg",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/obq90bml",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/pcjqtg36",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "im/qpon6hgj",
+          "action": "replace"
+        }
+      ]
+    },
+    {
+      "outputSlide": 3,
+      "sourceSlide": 3,
+      "narrativeRole": "environment evidence map",
+      "reuseMode": "duplicate-slide",
+      "editTargets": [
+        {
+          "shapeId": "sh/m5cra54z",
+          "action": "delete"
+        },
+        {
+          "shapeId": "sh/cza94vmx",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/298ryl4v",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/3ah8rqlg",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/obq90bml",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/pcjqtg36",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "im/qpon6hgj",
+          "action": "replace"
+        }
+      ]
+    },
+    {
+      "outputSlide": 4,
+      "sourceSlide": 3,
+      "narrativeRole": "environment evidence map",
+      "reuseMode": "duplicate-slide",
+      "editTargets": [
+        {
+          "shapeId": "sh/m5cra54z",
+          "action": "delete"
+        },
+        {
+          "shapeId": "sh/cza94vmx",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/298ryl4v",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/3ah8rqlg",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/obq90bml",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/pcjqtg36",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "im/qpon6hgj",
+          "action": "replace"
+        }
+      ]
+    },
+    {
+      "outputSlide": 5,
+      "sourceSlide": 3,
+      "narrativeRole": "environment evidence map",
+      "reuseMode": "duplicate-slide",
+      "editTargets": [
+        {
+          "shapeId": "sh/m5cra54z",
+          "action": "delete"
+        },
+        {
+          "shapeId": "sh/cza94vmx",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/298ryl4v",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/3ah8rqlg",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/obq90bml",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/pcjqtg36",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "im/qpon6hgj",
+          "action": "replace"
+        }
+      ]
+    },
+    {
+      "outputSlide": 6,
+      "sourceSlide": 3,
+      "narrativeRole": "environment evidence map",
+      "reuseMode": "duplicate-slide",
+      "editTargets": [
+        {
+          "shapeId": "sh/m5cra54z",
+          "action": "delete"
+        },
+        {
+          "shapeId": "sh/cza94vmx",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/298ryl4v",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/3ah8rqlg",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/obq90bml",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/pcjqtg36",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "im/qpon6hgj",
+          "action": "replace"
+        }
+      ]
+    },
+    {
+      "outputSlide": 7,
+      "sourceSlide": 3,
+      "narrativeRole": "environment evidence map",
+      "reuseMode": "duplicate-slide",
+      "editTargets": [
+        {
+          "shapeId": "sh/m5cra54z",
+          "action": "delete"
+        },
+        {
+          "shapeId": "sh/cza94vmx",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/298ryl4v",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/3ah8rqlg",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/obq90bml",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/pcjqtg36",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "im/qpon6hgj",
+          "action": "replace"
+        }
+      ]
+    },
+    {
+      "outputSlide": 8,
+      "sourceSlide": 3,
+      "narrativeRole": "environment evidence map",
+      "reuseMode": "duplicate-slide",
+      "editTargets": [
+        {
+          "shapeId": "sh/m5cra54z",
+          "action": "delete"
+        },
+        {
+          "shapeId": "sh/cza94vmx",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/298ryl4v",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/3ah8rqlg",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/obq90bml",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/pcjqtg36",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "im/qpon6hgj",
+          "action": "replace"
+        }
+      ]
+    },
+    {
+      "outputSlide": 9,
+      "sourceSlide": 3,
+      "narrativeRole": "environment evidence map",
+      "reuseMode": "duplicate-slide",
+      "editTargets": [
+        {
+          "shapeId": "sh/m5cra54z",
+          "action": "delete"
+        },
+        {
+          "shapeId": "sh/cza94vmx",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/298ryl4v",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/3ah8rqlg",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/obq90bml",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/pcjqtg36",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "im/qpon6hgj",
+          "action": "replace"
+        }
+      ]
+    },
+    {
+      "outputSlide": 10,
+      "sourceSlide": 3,
+      "narrativeRole": "environment evidence map",
+      "reuseMode": "duplicate-slide",
+      "editTargets": [
+        {
+          "shapeId": "sh/m5cra54z",
+          "action": "delete"
+        },
+        {
+          "shapeId": "sh/cza94vmx",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/298ryl4v",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/3ah8rqlg",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/obq90bml",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/pcjqtg36",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "im/qpon6hgj",
+          "action": "replace"
+        }
+      ]
+    },
+    {
+      "outputSlide": 11,
+      "sourceSlide": 2,
+      "narrativeRole": "species comparison",
+      "reuseMode": "duplicate-slide",
+      "editTargets": [
+        {
+          "shapeId": "sh/9wnqhczy",
+          "action": "delete"
+        },
+        {
+          "shapeId": "sh/9072xkry",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/b29kza94",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/a10jqpsj",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/x4r21kru",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/w3i1sfa9",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/r65knqtk",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/q5wjelsz",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/ove9o7yd",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "im/507e5kja",
+          "action": "replace"
+        }
+      ]
+    },
+    {
+      "outputSlide": 12,
+      "sourceSlide": 4,
+      "narrativeRole": "species temporal evidence",
+      "reuseMode": "duplicate-slide",
+      "editTargets": [
+        {
+          "shapeId": "sh/ih8ju9sn",
+          "action": "delete"
+        },
+        {
+          "shapeId": "sh/1cj2d8b6",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/rm1k7yt4",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/ql8jytsj",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/doj29oba",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/sna103ap",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/3ihk3et8",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "im/fed47q18",
+          "action": "replace"
+        }
+      ]
+    },
+    {
+      "outputSlide": 13,
+      "sourceSlide": 5,
+      "narrativeRole": "species threshold evidence",
+      "reuseMode": "duplicate-slide",
+      "editTargets": [
+        {
+          "shapeId": "sh/m5kbi1oj",
+          "action": "delete"
+        },
+        {
+          "shapeId": "sh/dgbulwnm",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/z2tcnm5s",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/yhkbe1o7",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/l4bupwny",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/032tgr6d",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/n6dcr65o",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "im/rqdw7qls",
+          "action": "replace"
+        }
+      ]
+    },
+    {
+      "outputSlide": 14,
+      "sourceSlide": 6,
+      "narrativeRole": "processing analysis",
+      "reuseMode": "duplicate-slide",
+      "editTargets": [
+        {
+          "shapeId": "sh/h4bupgn6",
+          "action": "delete"
+        },
+        {
+          "shapeId": "sh/yhg7epsj",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/zi98nu94",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/87ipkzal",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/98rqt4r6",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/ml07i9sv",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/7m98ru9g",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/oryp8fah",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/pc76hkr2",
+          "action": "rewrite"
+        }
+      ]
+    },
+    {
+      "outputSlide": 15,
+      "sourceSlide": 6,
+      "narrativeRole": "computing environment analysis",
+      "reuseMode": "duplicate-slide",
+      "editTargets": [
+        {
+          "shapeId": "sh/h4bupgn6",
+          "action": "delete"
+        },
+        {
+          "shapeId": "sh/yhg7epsj",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/zi98nu94",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/87ipkzal",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/98rqt4r6",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/ml07i9sv",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/7m98ru9g",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/oryp8fah",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/pc76hkr2",
+          "action": "rewrite"
+        }
+      ]
+    },
+    {
+      "outputSlide": 16,
+      "sourceSlide": 6,
+      "narrativeRole": "smoke test evidence",
+      "reuseMode": "duplicate-slide",
+      "editTargets": [
+        {
+          "shapeId": "sh/h4bupgn6",
+          "action": "delete"
+        },
+        {
+          "shapeId": "sh/yhg7epsj",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/zi98nu94",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/87ipkzal",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/98rqt4r6",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/ml07i9sv",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/7m98ru9g",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/oryp8fah",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/pc76hkr2",
+          "action": "rewrite"
+        }
+      ]
+    },
+    {
+      "outputSlide": 17,
+      "sourceSlide": 3,
+      "narrativeRole": "global occurrence evidence",
+      "reuseMode": "duplicate-slide",
+      "editTargets": [
+        {
+          "shapeId": "sh/m5cra54z",
+          "action": "delete"
+        },
+        {
+          "shapeId": "sh/cza94vmx",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/298ryl4v",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/3ah8rqlg",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/obq90bml",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/pcjqtg36",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "im/qpon6hgj",
+          "action": "replace"
+        }
+      ]
+    },
+    {
+      "outputSlide": 18,
+      "sourceSlide": 6,
+      "narrativeRole": "scientific question synthesis",
+      "reuseMode": "duplicate-slide",
+      "editTargets": [
+        {
+          "shapeId": "sh/h4bupgn6",
+          "action": "delete"
+        },
+        {
+          "shapeId": "sh/yhg7epsj",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/zi98nu94",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/87ipkzal",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/98rqt4r6",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/ml07i9sv",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/7m98ru9g",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/oryp8fah",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/pc76hkr2",
+          "action": "rewrite"
+        }
+      ]
+    },
+    {
+      "outputSlide": 19,
+      "sourceSlide": 6,
+      "narrativeRole": "analysis design",
+      "reuseMode": "duplicate-slide",
+      "editTargets": [
+        {
+          "shapeId": "sh/h4bupgn6",
+          "action": "delete"
+        },
+        {
+          "shapeId": "sh/yhg7epsj",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/zi98nu94",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/87ipkzal",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/98rqt4r6",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/ml07i9sv",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/7m98ru9g",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/oryp8fah",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/pc76hkr2",
+          "action": "rewrite"
+        }
+      ]
+    },
+    {
+      "outputSlide": 20,
+      "sourceSlide": 3,
+      "narrativeRole": "climate extremes evidence map",
+      "reuseMode": "duplicate-slide",
+      "editTargets": [
+        {
+          "shapeId": "sh/m5cra54z",
+          "action": "delete"
+        },
+        {
+          "shapeId": "sh/cza94vmx",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/298ryl4v",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/3ah8rqlg",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/obq90bml",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/pcjqtg36",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "im/qpon6hgj",
+          "action": "replace"
+        }
+      ]
+    },
+    {
+      "outputSlide": 21,
+      "sourceSlide": 6,
+      "narrativeRole": "additional data synthesis",
+      "reuseMode": "duplicate-slide",
+      "editTargets": [
+        {
+          "shapeId": "sh/h4bupgn6",
+          "action": "delete"
+        },
+        {
+          "shapeId": "sh/yhg7epsj",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/zi98nu94",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/87ipkzal",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/98rqt4r6",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/ml07i9sv",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/7m98ru9g",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/oryp8fah",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/pc76hkr2",
+          "action": "rewrite"
+        }
+      ]
+    },
+    {
+      "outputSlide": 22,
+      "sourceSlide": 6,
+      "narrativeRole": "workplan timeline",
+      "reuseMode": "duplicate-slide",
+      "editTargets": [
+        {
+          "shapeId": "sh/h4bupgn6",
+          "action": "delete"
+        },
+        {
+          "shapeId": "sh/yhg7epsj",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/zi98nu94",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/87ipkzal",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/98rqt4r6",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/ml07i9sv",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/7m98ru9g",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/oryp8fah",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/pc76hkr2",
+          "action": "rewrite"
+        }
+      ]
+    },
+    {
+      "outputSlide": 23,
+      "sourceSlide": 1,
+      "narrativeRole": "closing synthesis",
+      "reuseMode": "duplicate-slide",
+      "editTargets": [
+        {
+          "shapeId": "sh/65g3298r",
+          "action": "delete"
+        },
+        {
+          "shapeId": "sh/547294r6",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/k3yl0zql",
+          "action": "rewrite"
+        },
+        {
+          "shapeId": "sh/7qp4be9c",
+          "action": "rewrite"
+        }
+      ]
+    }
+  ],
+  "omittedSourceSlides": []
+}
