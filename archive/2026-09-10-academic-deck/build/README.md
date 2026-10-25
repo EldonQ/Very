@@ -65,5 +65,9 @@
   与 `node_modules`、逐页渲染 PNG 未纳入归档。
 - `cetd_paper.pdf`、`cetd_article.html` 是第三方论文的本地副本，属他人版权，未归档。
 - `source_era5ex/` 是指向原始数据集（约 `E:\1950-2025年全球极端气候数据集`）的软链接，未归档。
+- **图件每个只留一份**（有 PDF 留 PDF，共 23 个）。首建脚本 `build_deck.mjs` 读的是
+  `figures/fig01`–`fig05` 的 **PNG**，这几个 PNG 已按上述规则删除，所以它无法直接重跑；
+  `build_merged_deck.mjs` 用的 `fig15`–`fig21` 只有 PNG，仍在。需要恢复时从
+  `E:\CHECO26\Meeting20260910\figures\` 取回即可。
 - 脚本内为**绝对路径**（`E:/CHECO26/Meeting20260910/...`），换机器需改 `root` 常量。
   依赖 `@oai/artifact-tool` 与 `presentations` skill 的 `finalizePresentation`，两者均不在本仓库内。
