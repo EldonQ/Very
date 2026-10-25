@@ -1,0 +1,8 @@
+interface:
+  display_name: "Serif Academic Deck"
+  short_description: "Quiet serif decks for data inventories and briefings"
+  brand_color: "#173B5F"
+  default_prompt: "Use $serif-academic-deck to build a quiet, table-led academic briefing in this style."
+
+policy:
+  allow_implicit_invocation: true
