@@ -1,0 +1,2 @@
+# Preserved assets keep their exact bytes; the manifest must keep verifying.
+archive/** -text
