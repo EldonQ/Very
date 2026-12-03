@@ -1,165 +1,150 @@
 ---
 name: geo-viz
-description: Render raster (GeoTIFF) data over a standards-compliant China basemap as publication-quality maps, with the South China Sea nine-dash-line inset, a library of Nature-grade colour-blind-friendly palettes (sequential, diverging, perceptually-uniform) the user can choose from, transparent background, and 600 dpi PNG + vector PDF export. Supports both R (terra/sf/ggplot2) and Python (rasterio/geopandas/matplotlib) engines that render identical colours. Use when the user needs to visualize gridded/raster geographic data (climate, soil, land cover, vegetation, topography, hydrology, population) on a China map, make thematic China maps, add the nine-dash line / South China Sea inset, or mentions 中国地图、栅格可视化、专题地图、南海九段线、地图出图.
+description: Render China thematic maps from GeoTIFF, NetCDF, HDF, IMG, VRT, ASCII grid and vector layers with a user-authorized China basemap, South China Sea inset, shared Python/R palettes, reproducible manifests, and single/paired/multi-panel publication workflows. Use when the user needs 中国地图、栅格可视化、专题地图、南海九段线、地图出图, or asks to map .tif/.nc/shapefile/GeoJSON environmental, climate, soil, land-cover, vegetation, hydrology or population data.
 ---
 
-# geo-viz — China Raster Map Rendering
+# geo-viz — China Thematic Map Rendering
 
-Render a GeoTIFF over an authoritative China basemap into a clean, publication-ready
-map. The rendering effect is distilled from a production research-visualization
-pipeline:
+Render geodata over the bundled, user-authorized China basemap into publication-oriented maps.
+Preserve old CLI flags. Prefer shared palettes when Python/R consistency matters.
 
-- China boundary (`china.shp`) + **South China Sea nine-dash line** (`dashline.shp`)
-- **South China Sea inset** anchored to the bottom-right corner
-- **A library of Nature-grade, colour-blind-friendly palettes** you choose from
-  (sequential, diverging, perceptually-uniform) — plus semantic keys by variable type
-- Transparent background, clean centered title, main map + legend
-- Export **600 dpi PNG (transparent)** and **vector PDF**
+## Core workflow
 
-Two interchangeable engines are provided; pick per the user's stack:
+1. **Inspect the actual data before choosing a plot.**
+   ```bash
+   python scripts/render_china_map.py --input data.nc --inspect
+   Rscript scripts/render_china_map.R --input data.nc --inspect
+   ```
+   Record format, CRS, variables/subdatasets, bands, nodata, extent and vector attributes.
+   If CRS is missing, verify the source and pass `--src-crs`; do not silently assume.
 
-| Engine | Script | Requires |
-|--------|--------|----------|
-| Python | `scripts/render_china_map.py` | `rasterio`, `geopandas`, `shapely`, `matplotlib`, `numpy` |
-| R | `scripts/render_china_map.R` | `terra`, `sf`, `ggplot2`, `scales` (GDAL via `sf`) |
+2. **Identify the user's output scenario.** If ambiguous, ask one concise question.
 
-Both share the **same CLI flags** and produce visually consistent output.
+   | Scenario | User intent | Recommended approach |
+   |---|---|---|
+   | Single publication map | One variable, one figure | One render; vertical colourbar; optional `--scale-bar --north-arrow` |
+   | Paired comparison | Before/after, model/observation, two periods | Fixed `--limits`, same palette, `--no-legend`, then `compose_panels.py --shared-colorbar --layout 1x2` |
+   | Multi-panel batch | Several variables/scenarios/regions | Render each panel with fixed or documented scales; compose `2x3` etc.; shared colourbar only when scales are identical |
+   | Data QA | Check coverage, nodata, outliers | `--inspect`, `--clamp`, manifest review; do not treat QA as final publication figure |
+   | Categorical map | Land cover, classes, regions | `--mode class`; use `--classes` or `--classes-file`; verify codes present |
+   | Vector thematic map | Polygons/points/lines with attribute | `--attribute`; continuous numeric or class labels; disclose clipping to China |
 
-## When to use which engine
+3. **Choose the scale honestly.**
+   - Use `--limits` for comparable panels or known physical ranges.
+   - Use `--clamp` only for exploratory display of long-tailed data; report it.
+   - Use `--midpoint` with diverging palettes for anomalies/differences.
+   - For class data, use nearest/mode resampling; never average class codes.
 
-- Follow the user's existing project language. If a project already renders figures in R,
-  use the R script; for a Python data pipeline, use the Python script.
-- If unspecified, default to **Python** (fewer heavy install steps on most machines).
-- Do not mix engines for one figure set — output should be internally consistent.
+4. **Render and verify.**
+   - Each run writes PNG, PDF and `<output>.manifest.json` unless `--no-manifest`.
+   - Read the manifest: CRS, resampling, target grid, nodata, effective limits, warnings.
+   - Visually inspect the PNG. Check inset, legend, title, nodata holes and colour direction.
+   - PDF has vector text/boundaries; raster data remain embedded. Composer PDFs embed panel images.
+
+5. **Compose panels only after scales are reconciled.**
+   ```bash
+   python scripts/compose_panels.py --panels a.png b.png \
+       --manifests a.manifest.json b.manifest.json \
+       --layout 1x2 --output figure --shared-colorbar --legend "degC"
+   ```
+   `--shared-colorbar` requires continuous mode and identical shared palette/limits.
 
 ## Quick start
 
-Continuous field (e.g. temperature), clamp colour range to the 2–98 percentile:
-
 ```bash
-# Python
+# GeoTIFF continuous
 python scripts/render_china_map.py --input data.tif --output out/temp \
     --title "Annual Mean Temperature" --legend "degC" --palette temp --clamp
 
-# R (identical flags)
+# NetCDF variable + time band
+python scripts/render_china_map.py --input data.nc --variable tas --band 1 \
+    --output out/tas --legend "K" --palette temp --limits 220 320
+
+# R engine, same flags
 Rscript scripts/render_china_map.R --input data.tif --output out/temp \
     --title "Annual Mean Temperature" --legend "degC" --palette temp --clamp
+
+# Vector layer
+python scripts/render_china_map.py --input regions.geojson --attribute value \
+    --output out/regions --legend "Index" --palette viridis --limits 0 1
+
+# Custom classes
+python scripts/render_china_map.py --input lc.tif --mode class \
+    --classes-file classes.json --output out/lc --legend "Class"
 ```
 
-Discrete land-cover raster (CLCD 9-class):
+## Format adaptation
 
-```bash
-python scripts/render_china_map.py --input landcover.tif --output out/lc \
-    --mode class --classes clcd --title "Land Cover" --legend "Class"
-```
+| Input | How to adapt |
+|---|---|
+| GeoTIFF, IMG, VRT, ASCII grid | Pass `--input`; select `--band` if multi-band |
+| NetCDF | Use `--variable NAME`; select time/level with `--band`; use `--inspect` to list variables |
+| HDF/HDF5 | Use `--subdataset` or `--variable`; inspect subdatasets first |
+| Multiple subdatasets | Do not guess; list with `--inspect`, then select explicitly |
+| Vector Shapefile/GeoJSON/GeoPackage | Use `--layer` if needed and `--attribute` for thematic values |
+| Missing CRS | Verify source, then `--src-crs EPSG:xxxx`; Python may infer netCDF geographic CRS with a warning |
+| Weird nodata | Pass `--src-nodata`; check manifest and map holes |
+| Large/high-resolution raster | Set `--target-res` and `--extent` deliberately; default is 0.05° display grid |
 
-Each run writes `<output>.png` and `<output>.pdf`.
+Supported raster formats depend on the local GDAL/rasterio/terra drivers. Run `--doctor` to check the environment.
 
-## Bring your own data
+## CLI flags
 
-This skill is **data-agnostic**: point `--input` at *any* GeoTIFF and it is reprojected,
-masked to China, and rendered. It does not depend on the author's private datasets — the
-rasters under `tests/` and `examples/` are only self-contained demos for illustration.
+Old flags remain: `--input --output --title --legend --palette --reverse --midpoint
+--list-palettes --mode --classes --band --limits --clamp --src-nodata --assets
+--width --height --dpi`.
 
-- Continuous field (climate, soil, biomass, indices…): default `--mode continuous`.
-- Discrete/classified raster (land cover…): `--mode class --classes clcd|glulc6|harmonised`.
-- Multi-band input: select a band with `--band N`.
-- Weird nodata sentinel (e.g. `-9999`): pass `--src-nodata -9999`.
+Shared new flags:
 
-Run `--list-palettes` to see every palette, then pick one with `--palette`.
+| Flag | Purpose |
+|---|---|
+| `--inspect` | Print input metadata as JSON and exit |
+| `--doctor` | Check dependencies, config and basemap assets |
+| `--variable / --subdataset` | Select NetCDF/HDF variable or subdataset |
+| `--layer / --attribute` | Select vector layer and thematic attribute |
+| `--classes-file` | Custom class JSON/CSV |
+| `--palette-file` | Custom palette JSON with `lut` or `stops` |
+| `--src-crs` | Override/declare source CRS |
+| `--target-res / --extent` | Control display grid |
+| `--resampling` | nearest, average, bilinear, cubic, mode |
+| `--opaque / --cjk / --font / --title-file / --legend-file` | Background and typography controls; on Windows R, pass Chinese text via UTF-8 files |
+| `--panel-letter / --colorbar / --no-legend` | Panel composition controls |
+| `--scale-bar / --north-arrow` | Optional map decorations; scale bar is approximate at mean latitude |
+| `--manifest / --no-manifest` | Control reproducibility sidecar |
 
-## CLI flags (both engines)
+## Scientific rigour checklist
 
-| Flag | Default | Meaning |
-|------|---------|---------|
-| `--input` | (required) | Source GeoTIFF (any CRS; reprojected to EPSG:4326). |
-| `--output` | (required) | Output path base, without extension. |
-| `--title` | "" | Map title (centered, bold). |
-| `--legend` | "" | Legend / colourbar title (e.g. units). |
-| `--palette` | `viridis` | Palette name (theme / semantic key / native colormap; see below). |
-| `--reverse` | off | Reverse the chosen palette direction. |
-| `--midpoint VALUE` | none | Centre a diverging palette on VALUE (e.g. `0` for anomalies). |
-| `--list-palettes` | — | Print every available palette name and exit. |
-| `--mode` | `continuous` | `continuous` field or `class` discrete raster. |
-| `--classes` | `clcd` | Class definition when `--mode class`: `clcd`, `glulc6`, `harmonised`. |
-| `--band` | 1 | Band index (1-based) for multi-band inputs. |
-| `--limits MIN MAX` | none | Fixed colour limits (overrides `--clamp`). |
-| `--clamp` | off | Clamp continuous range to the 2–98 percentile (robust to outliers). |
-| `--src-nodata` | none | Override the source nodata value. |
-| `--assets` | `../assets/china` | Directory holding `china.shp` / `dashline.shp`. |
-| `--width` / `--height` | 7 / 6.2 | Figure size in inches. |
-| `--dpi` | 600 | PNG resolution. |
+- Verify CRS, units, nodata and variable/band selection against the source.
+- Do not use `--clamp` as a hidden final scale; report percentile truncation.
+- Use identical `--limits` for visual comparison; otherwise label each scale.
+- Check class codes actually present; missing classes are not silently invented.
+- Read warnings in stdout/stderr and manifest.
+- Keep one engine per figure set unless cross-engine parity is tested.
+- Shared palettes use the same 256-colour LUT in Python and R; native palettes are not parity-guaranteed.
+- Visually review every final figure; automated tests do not prove scientific correctness.
 
-## Palettes
+## Palettes and classes
 
-Run `--list-palettes` on either engine to print the full catalogue. Three families are
-available, and **both engines render the same names as identical colours**:
-
-**1. Nature-grade themes** — defined by explicit hex control points shared byte-for-byte
-between Python and R, so a figure looks the same whichever engine you run:
-
-- Sequential (light → dark): `blues`, `greens`, `purples`, `oranges`, `reds`, `teal`,
-  `ylgnbu`, `ylorrd`, `mako`, `rocket`
-- Diverging (low → neutral → high; pair with `--midpoint`): `rdbu`, `rdylbu`,
-  `spectral`, `brbg`, `puor`, `prgn`
-- Perceptually-uniform: `viridis`, `cividis`, `inferno`, `plasma`
-
-Add `--reverse` to flip any of them.
-
-**2. Semantic keys** — sensible defaults matched to a variable type. Pick by what you map:
-
-- Temperature: `temp` · Precipitation: `precip` · Seasonality/index: `seasonal`
-- Soil texture/physical: `texture` · Soil pH: `ph` · Fertility/nutrients: `fertility`
-- Vegetation/cover proportion: `veg`, `prop` · Biomass: `biomass` · Canopy height: `height`
-- Topography elevation: `terrain` · Slope: `slope` · Hillshade: `hillshade`
-- Hydrology: `hydro`, `accum` · Population: `pop` · Human activity: `human`
-- Ecosystem function/diversity: `emf`, `diversity` · Heat/PET: `heat` · Solar: `solar` · Edge: `edge`
-
-**3. Native colormaps** — any other name falls through to the engine's built-in maps
-(matplotlib for Python, `grDevices::hcl.colors` for R). These may differ slightly between
-engines, so prefer a theme name when cross-engine consistency matters.
-
-For the full palette table and discrete class colour definitions, see
-[references/palettes.md](references/palettes.md).
-
-## How it works
-
-1. Reproject the source raster to a unified EPSG:4326 display grid
-   (extent `73.40, 18.10, 135.15, 53.60`, 0.05° ≈ 5 km) — `average` resampling for
-   continuous data, `nearest` for classes.
-2. Mask to the China boundary polygons.
-3. Draw the raster, overlay `china.shp` + `dashline.shp`, add the South China Sea inset.
-4. Apply the palette/limits and legend; export transparent PNG + PDF.
-
-## Assets
-
-`assets/china/` (bundled) contains the required basemap vectors in WGS-84:
-
-- `china.shp` — China provincial boundaries (the mask + main outline)
-- `dashline.shp` — South China Sea nine-dash line + island groups
-- `countries.shp` — neighbouring countries (optional background, not drawn by default)
-
-Always ship China maps with `dashline.shp` and the South China Sea inset so the map
-is territorially complete and compliant.
+Run `--list-palettes`. Families: sequential, diverging, perceptual, semantic.
+Diverging palettes pair with `--midpoint`. See [references/palettes.md](references/palettes.md).
+Custom class files use `codes`, `labels`, `colors` of equal length.
 
 ## Testing
 
-`tests/` provides a self-contained smoke test (no external data needed):
-
 ```bash
-python tests/test_render.py
+python tests/test_render.py   # formats, validation, composition, both engines when R exists
+python tests/test_parity.py   # shared palette LUT and effective-limit parity
+python scripts/render_china_map.py --doctor
+Rscript scripts/render_china_map.R --doctor
 ```
 
-It generates synthetic demo rasters (`tests/gen_demo_raster.py`), runs both the
-continuous and class modes for the Python engine and — if `Rscript` is on `PATH` —
-the R engine, and asserts that every `.png`/`.pdf` output exists and is non-empty.
-The R engine is reported as `SKIP` (not a failure) when R is unavailable.
+R engine requires `terra`, `sf`, `ggplot2`, `scales`, `jsonlite`; `showtext`/`sysfonts` for `--cjk`.
+Python requirements are in [scripts/requirements.txt](scripts/requirements.txt).
 
-## Notes
+## Resources
 
-- Input rasters may be in any CRS; they are reprojected internally. Very large COGs are
-  read via overviews where available (R engine uses GDAL warp with `-ovr AUTO`).
-- Use `--clamp` for continuous data with long tails (population, biomass) to avoid a
-  washed-out colour scale; use `--limits` when a fixed, comparable scale is needed
-  across multiple panels.
-- Outputs under `tests/_out/` are git-ignored.
+- `scripts/render_china_map.py` / `.R`: dual rendering engines.
+- `scripts/geoviz_config.json`: shared map defaults, palette LUTs and class definitions.
+- `scripts/compose_panels.py`: multi-panel composition with optional shared colourbar.
+- `references/palettes.md`: palette and class reference.
+- `assets/china/`: user-authorized basemap; do not replace without permission.

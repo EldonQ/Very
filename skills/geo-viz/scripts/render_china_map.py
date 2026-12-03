@@ -1,337 +1,402 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-geo-viz · Render a raster over a standards-compliant China basemap (Python).
-
-Effect (distilled from a production research-visualization pipeline):
-  - China boundary (china.shp) + South China Sea nine-dash line (dashline.shp)
-  - South China Sea inset in the bottom-right corner
-  - Nature-style, colour-blind-friendly palettes (continuous + discrete classes)
-  - Transparent background, clean title, main map + legend
-  - Export 600 dpi PNG (transparent) + vector PDF
-
-Usage:
-  python render_china_map.py --input data.tif --output out/name \
-      --title "Annual Mean Temperature" --legend "degC" --palette temp
-
-  python render_china_map.py --input landcover.tif --output out/lc \
-      --mode class --classes clcd --title "Land Cover"
-
-Run `python render_china_map.py --help` for all options.
-"""
+"""geo-viz Python engine: multi-format China thematic maps with shared config."""
 from __future__ import annotations
 
 import argparse
+import datetime as _dt
+import hashlib
+import json
+import math
 import os
 import sys
+from pathlib import Path
 
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-
-# Unified typography so every text element (title, legend, colourbar) shares one
-# font family and a consistent size scale across all rendered maps.
-plt.rcParams.update({
-    "font.family": "sans-serif",
-    "font.sans-serif": ["DejaVu Sans", "Arial", "Helvetica"],
-    "axes.titlesize": 13,
-    "figure.autolayout": False,
-})
-from matplotlib.colors import (
-    BoundaryNorm,
-    LinearSegmentedColormap,
-    ListedColormap,
-    Normalize,
-)
+from matplotlib import font_manager
+from matplotlib.colors import BoundaryNorm, ListedColormap, Normalize, to_rgb
+from matplotlib.cm import ScalarMappable
 from matplotlib.patches import Patch
 
 try:
     import geopandas as gpd
     import rasterio
+    from rasterio.crs import CRS
     from rasterio.features import geometry_mask
     from rasterio.transform import from_origin
     from rasterio.warp import Resampling, reproject
-except ImportError as exc:  # pragma: no cover - dependency guard
+    from shapely.geometry import box
+    from shapely.validation import make_valid
+except ImportError as exc:  # pragma: no cover
     sys.stderr.write(
-        "Missing dependency: %s\n"
-        "Install with: pip install rasterio geopandas matplotlib numpy\n" % exc
+        "Missing dependency: %s\nInstall with: pip install -r requirements.txt\n" % exc
     )
     raise SystemExit(2)
 
-# --------------------------------------------------------------------------
-# Constants (kept identical to the reference R implementation)
-# --------------------------------------------------------------------------
-DISP_RES = 0.05  # unified display grid ~5 km in EPSG:4326
-DISP_TE = (73.40, 18.10, 135.15, 53.60)  # xmin ymin xmax ymax
-INSET_XLIM = (105.0, 126.0)  # South China Sea inset crop
-INSET_YLIM = (2.0, 26.0)
-BORDER_COL = "#4E5963"
+HERE = Path(__file__).resolve().parent
+CONFIG_PATH = HERE / "geoviz_config.json"
 
-# Nature-style continuous palettes (colour-blind friendly). Values are the
-# matplotlib colormap name plus whether it should be reversed so that the
-# "high" end matches the reference (e.g. high temperature = red).
-_PALETTES = {
-    "temp": ("RdYlBu", True),
-    "soil": ("YlOrBr", False),
-    "prop": ("YlGn", False),
-    "veg": ("Greens", False),
-    "biomass": ("BuGn", False),
-    "height": ("YlGn", False),
-    "terrain": ("terrain", False),
-    "hydro": ("YlGnBu", False),
-    "pop": ("inferno", True),
-    "human": ("magma", True),
-    "emf": ("viridis", False),
-    "precip": ("YlGnBu", False),
-    "seasonal": ("viridis", False),
-    "heat": ("YlOrRd", False),
-    "solar": ("YlOrBr", False),
-    "diversity": ("viridis", False),
-    "edge": ("PuRd", False),
-    "texture": ("YlOrBr", False),
-    "ph": ("RdYlBu", False),
-    "fertility": ("Greens", False),
-    "neutral": ("viridis", False),
-    "slope": ("YlOrRd", False),
-    "hillshade": ("gray", False),
-    "accum": ("YlGnBu", False),
-}
 
-# Perceptually uniform, colour-blind-safe native colormaps (identical maths in
-# both engines). Exposed as first-class theme names alongside THEMES.
-PERCEPTUAL = ("viridis", "cividis", "inferno", "plasma")
+def load_config(path=None):
+    p = Path(path) if path else CONFIG_PATH
+    if not p.exists():
+        raise SystemExit("Shared config not found: %s" % p)
+    return json.loads(p.read_text(encoding="utf-8"))
 
-# Nature-grade themes defined by EXPLICIT hex control points. The R engine ships
-# the byte-for-byte identical stops, so both backends interpolate the exact same
-# colours. Sequential ramps run light -> dark; the names in DIVERGING run
-# low -> neutral -> high and pair with --midpoint for a centred zero.
-THEMES = {
-    # -- sequential ---------------------------------------------------------
-    "blues":   ["#F7FBFF", "#DEEBF7", "#C6DBEF", "#9ECAE1", "#6BAED6", "#4292C6", "#2171B5", "#08519C", "#08306B"],
-    "greens":  ["#F7FCF5", "#E5F5E0", "#C7E9C0", "#A1D99B", "#74C476", "#41AB5D", "#238B45", "#006D2C", "#00441B"],
-    "purples": ["#FCFBFD", "#EFEDF5", "#DADAEB", "#BCBDDC", "#9E9AC8", "#807DBA", "#6A51A3", "#54278F", "#3F007D"],
-    "oranges": ["#FFF5EB", "#FEE6CE", "#FDD0A2", "#FDAE6B", "#FD8D3C", "#F16913", "#D94801", "#A63603", "#7F2704"],
-    "reds":    ["#FFF5F0", "#FEE0D2", "#FCBBA1", "#FC9272", "#FB6A4A", "#EF3B2C", "#CB181D", "#A50F15", "#67000D"],
-    "teal":    ["#F7FCFD", "#E5F5F9", "#CCECE6", "#99D8C9", "#66C2A4", "#41AE76", "#238B45", "#006D2C", "#00441B"],
-    "ylgnbu":  ["#FFFFD9", "#EDF8B1", "#C7E9B4", "#7FCDBB", "#41B6C4", "#1D91C0", "#225EA8", "#253494", "#081D58"],
-    "ylorrd":  ["#FFFFCC", "#FFEDA0", "#FED976", "#FEB24C", "#FD8D3C", "#FC4E2A", "#E31A1C", "#BD0026", "#800026"],
-    "mako":    ["#D5F0EA", "#9FDCCB", "#5FB3A3", "#2E8289", "#1E4F6B", "#16263F"],
-    "rocket":  ["#FBE6C8", "#F6A97A", "#E85D5D", "#B5305F", "#6E1A55", "#2C0B2E"],
-    # -- diverging (low -> neutral -> high) ---------------------------------
-    "rdbu":     ["#053061", "#2166AC", "#4393C3", "#92C5DE", "#D1E5F0", "#F7F7F7", "#FDDBC7", "#F4A582", "#D6604D", "#B2182B", "#67001F"],
-    "rdylbu":   ["#313695", "#4575B4", "#74ADD1", "#ABD9E9", "#E0F3F8", "#FFFFBF", "#FEE090", "#FDAE61", "#F46D43", "#D73027", "#A50026"],
-    "spectral": ["#3288BD", "#66C2A5", "#ABDDA4", "#E6F598", "#FFFFBF", "#FEE08B", "#FDAE61", "#F46D43", "#D53E4F", "#9E0142"],
-    "brbg":     ["#543005", "#8C510A", "#BF812D", "#DFC27D", "#F6E8C3", "#F5F5F5", "#C7EAE5", "#80CDC1", "#35978F", "#01665E", "#003C30"],
-    "puor":     ["#7F3B08", "#B35806", "#E08214", "#FDB863", "#FEE0B6", "#F7F7F7", "#D8DAEB", "#B2ABD2", "#8073AC", "#542788", "#2D004B"],
-    "prgn":     ["#40004B", "#762A83", "#9970AB", "#C2A5CF", "#E7D4E8", "#F7F7F7", "#D9F0D3", "#A6DBA0", "#5AAE61", "#1B7837", "#00441B"],
-}
-DIVERGING = {"rdbu", "rdylbu", "spectral", "brbg", "puor", "prgn"}
 
-# Discrete land-cover class definitions (codes / labels / colours).
-CLASS_DEFS = {
-    "clcd": {
-        "codes": [1, 2, 3, 4, 5, 6, 7, 8, 9],
-        "labels": [
-            "Cropland", "Forest", "Shrub", "Grassland", "Water",
-            "Snow/Ice", "Barren", "Impervious", "Wetland",
-        ],
-        "colors": [
-            "#FAE39C", "#446F33", "#33A02C", "#ABD37B", "#1E69B4",
-            "#A6CEE3", "#CFBDA3", "#E24290", "#289BE8",
-        ],
-    },
-    "glulc6": {
-        "codes": [1, 2, 3, 4, 5, 6],
-        "labels": ["Cropland", "Forest", "Grassland", "Urban", "Barren", "Water"],
-        "colors": ["#E8C86E", "#2E7D32", "#9CCB6A", "#B2182B", "#D7C9A8", "#3B7BB4"],
-    },
-    "harmonised": {
-        "codes": [11, 22, 33, 441, 442, 55, 66, 77],
-        "labels": [
-            "Urban", "Cropland", "Pasture", "Managed forest",
-            "Unmanaged forest", "Grass/shrub", "Sparse veg.", "Water",
-        ],
-        "colors": [
-            "#B2182B", "#E8C86E", "#C7A76C", "#2E7D32", "#7FBF7B",
-            "#9CCB6A", "#D7C9A8", "#3B7BB4",
-        ],
-    },
+CONFIG = load_config()
+MAP = CONFIG["map"]
+DISP_TE = tuple(MAP["extent"])
+DISP_RES = float(MAP["resolution"])
+INSET_XLIM = tuple(MAP["inset"]["xlim"])
+INSET_YLIM = tuple(MAP["inset"]["ylim"])
+BORDER_COL = MAP["border_color"]
+CLASS_DEFS = CONFIG["classes"]
+DIVERGING = set(CONFIG["palettes"]["diverging"])
+PERCEPTUAL = tuple(CONFIG["palettes"]["families"]["perceptual"])
+
+RESAMPLING = {
+    "nearest": Resampling.nearest,
+    "average": Resampling.average,
+    "bilinear": Resampling.bilinear,
+    "cubic": Resampling.cubic,
+    "mode": Resampling.mode,
 }
 
 
-def get_cmap(name: str, reverse: bool = False):
-    """Resolve a colormap from a Nature theme, a semantic key, or a native name.
+def _sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
-    Resolution order: explicit-hex THEMES -> semantic _PALETTES -> matplotlib
-    built-in name. ``reverse`` flips whichever colormap was resolved.
-    """
-    if name in THEMES:
-        cmap = LinearSegmentedColormap.from_list(name, THEMES[name], N=256)
-    elif name in _PALETTES:
-        cmap_name, rev = _PALETTES[name]
-        cmap = plt.get_cmap(cmap_name)
-        if rev:
-            cmap = cmap.reversed()
+
+def _hex_lut(colors):
+    return ["#%02X%02X%02X" % tuple(int(round(255 * c)) for c in to_rgb(x)[:3]) for x in colors]
+
+
+def interpolate_stops(stops, n=256):
+    """Piecewise-linear RGB interpolation shared with the R engine."""
+    rgb = np.array([to_rgb(s) for s in stops], dtype=float)
+    if len(rgb) == 1:
+        return _hex_lut([rgb[0]] * n)
+    pos = np.linspace(0.0, 1.0, len(rgb))
+    out = []
+    for i in range(n):
+        x = i / (n - 1)
+        j = min(np.searchsorted(pos, x, side="right") - 1, len(rgb) - 2)
+        j = max(j, 0)
+        t = (x - pos[j]) / (pos[j + 1] - pos[j])
+        out.append(rgb[j] * (1 - t) + rgb[j + 1] * t)
+    return _hex_lut(out)
+
+
+def resolve_cmap(name, reverse=False, palette_file=None):
+    warnings = []
+    if palette_file:
+        data = json.loads(Path(palette_file).read_text(encoding="utf-8"))
+        if "lut" in data:
+            lut = data["lut"]
+        elif "stops" in data:
+            lut = interpolate_stops(data["stops"])
+        else:
+            raise SystemExit("--palette-file must contain 'lut' or 'stops'.")
+        cmap = ListedColormap(lut)
+        source = "custom"
+    elif name in CONFIG["palettes"]["lut"]:
+        cmap = ListedColormap(CONFIG["palettes"]["lut"][name])
+        source = "shared"
     else:
-        cmap = plt.get_cmap(name)
-    return cmap.reversed() if reverse else cmap
-
-
-# --------------------------------------------------------------------------
-# Data preparation
-# --------------------------------------------------------------------------
-def prepare_raster(input_path, china_geoms, band, mode, src_nodata):
-    """Reproject the source raster to the unified EPSG:4326 grid and mask to China.
-
-    Returns (array, extent, transform) where extent = (west, east, south, north).
-    """
-    west, south, east, north = DISP_TE
-    width = int(round((east - west) / DISP_RES))
-    height = int(round((north - south) / DISP_RES))
-    dst_transform = from_origin(west, north, DISP_RES, DISP_RES)
-    dst = np.full((height, width), np.nan, dtype="float32")
-
-    resampling = Resampling.nearest if mode == "class" else Resampling.average
-    with rasterio.open(input_path) as src:
-        reproject(
-            source=rasterio.band(src, band),
-            destination=dst,
-            src_transform=src.transform,
-            src_crs=src.crs,
-            src_nodata=src_nodata if src_nodata is not None else src.nodata,
-            dst_transform=dst_transform,
-            dst_crs="EPSG:4326",
-            dst_nodata=np.nan,
-            resampling=resampling,
+        try:
+            cmap = plt.get_cmap(name)
+        except ValueError:
+            raise SystemExit(
+                "Unknown palette '%s'. Run --list-palettes for shared names." % name
+            )
+        source = "native"
+        warnings.append(
+            "Native palette '%s' is engine-specific; cross-engine colour parity is not guaranteed." % name
         )
-
-    inside = geometry_mask(
-        china_geoms, out_shape=dst.shape, transform=dst_transform, invert=True
-    )
-    dst[~inside] = np.nan
-    extent = (west, east, south, north)
-    return dst, extent, dst_transform
+    if reverse:
+        cmap = cmap.reversed()
+    return cmap, source, warnings
 
 
-# --------------------------------------------------------------------------
-# Plotting
-# --------------------------------------------------------------------------
-def _draw_layer(ax, arr, extent, cmap, norm, vmin, vmax, discrete):
-    if discrete or norm is not None:
-        return ax.imshow(arr, extent=extent, origin="upper", cmap=cmap,
-                         norm=norm, interpolation="nearest")
-    return ax.imshow(arr, extent=extent, origin="upper", cmap=cmap,
-                     vmin=vmin, vmax=vmax, interpolation="nearest")
+def load_classes(classes, classes_file):
+    if classes_file:
+        p = Path(classes_file)
+        if p.suffix.lower() == ".json":
+            cdef = json.loads(p.read_text(encoding="utf-8"))
+        else:
+            import csv
 
-
-def render(arr, extent, china, dashline, out_base, title, legend_title,
-           palette, mode, classes, limits, clamp, reverse, midpoint,
-           width, height, dpi):
-    china_bounds = china.total_bounds  # minx, miny, maxx, maxy
-    discrete = mode == "class"
-
-    # ---- colour scale -----------------------------------------------------
-    norm = vmin = vmax = None
-    cmap = get_cmap(palette, reverse=reverse)
-    legend_handles = None
-    if discrete:
+            with open(p, newline="", encoding="utf-8-sig") as f:
+                rows = list(csv.DictReader(f))
+            cdef = {
+                "codes": [int(r["code"]) for r in rows],
+                "labels": [r["label"] for r in rows],
+                "colors": [r["color"] for r in rows],
+            }
+    else:
+        if classes not in CLASS_DEFS:
+            raise SystemExit("Unknown class set '%s'." % classes)
         cdef = CLASS_DEFS[classes]
-        present = sorted(
-            c for c in cdef["codes"] if np.any(np.isclose(arr, c, equal_nan=False))
+    if not (len(cdef["codes"]) == len(cdef["labels"]) == len(cdef["colors"])):
+        raise SystemExit("Class definition codes/labels/colors must have equal length.")
+    return cdef
+
+
+def setup_font(cjk=False, font=None):
+    if font:
+        p = Path(font)
+        if p.exists():
+            font_manager.fontManager.addfont(str(p))
+            family = font_manager.FontProperties(fname=str(p)).get_name()
+        else:
+            family = font
+        plt.rcParams["font.family"] = "sans-serif"
+        plt.rcParams["font.sans-serif"] = [family, "DejaVu Sans"]
+        return family
+    if cjk:
+        candidates = [
+            "C:/Windows/Fonts/msyh.ttc",
+            "C:/Windows/Fonts/simsun.ttc",
+            "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+            "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+            "/System/Library/Fonts/PingFang.ttc",
+        ]
+        for c in candidates:
+            if Path(c).exists():
+                font_manager.fontManager.addfont(c)
+                family = font_manager.FontProperties(fname=c).get_name()
+                plt.rcParams["font.family"] = "sans-serif"
+                plt.rcParams["font.sans-serif"] = [family, "DejaVu Sans"]
+                return family
+        sys.stderr.write("Warning: no CJK font found; falling back to DejaVu Sans.\n")
+    plt.rcParams["font.family"] = "sans-serif"
+    plt.rcParams["font.sans-serif"] = ["DejaVu Sans", "Arial", "Helvetica"]
+    return "sans-serif"
+
+
+def load_basemap(assets_dir):
+    assets = Path(assets_dir)
+    china_shp = assets / "china.shp"
+    dash_shp = assets / "dashline.shp"
+    if not china_shp.exists():
+        raise SystemExit("china.shp not found under: %s" % assets)
+    china = gpd.read_file(china_shp)
+    if china.crs is None or china.crs.to_epsg() != 4326:
+        china = china.to_crs(4326)
+    china["geometry"] = china.geometry.apply(lambda g: make_valid(g) if not g.is_valid else g)
+    dashline = None
+    if dash_shp.exists():
+        dashline = gpd.read_file(dash_shp)
+        if dashline.crs is None or dashline.crs.to_epsg() != 4326:
+            dashline = dashline.to_crs(4326)
+        dashline["geometry"] = dashline.geometry.apply(
+            lambda g: make_valid(g) if not g.is_valid else g
         )
-        if not present:
-            present = cdef["codes"]
-        idx = [cdef["codes"].index(c) for c in present]
-        colors = [cdef["colors"][i] for i in idx]
-        labels = [cdef["labels"][i] for i in idx]
-        cmap = ListedColormap(colors)
-        bounds = [c - 0.5 for c in present] + [present[-1] + 0.5]
-        norm = BoundaryNorm(bounds, cmap.N)
-        legend_handles = [Patch(facecolor=c, edgecolor="none", label=l)
-                          for c, l in zip(colors, labels)]
     else:
-        if limits is not None:
-            vmin, vmax = limits
-        elif clamp:
-            finite = arr[np.isfinite(arr)]
-            if finite.size:
-                vmin, vmax = np.percentile(finite, [2, 98])
-                if not np.isfinite(vmin) or vmin == vmax:
-                    vmin, vmax = np.nanmin(arr), np.nanmax(arr)
-        if midpoint is not None:
-            finite = arr[np.isfinite(arr)]
-            lo = vmin if vmin is not None else (
-                float(np.nanmin(arr)) if finite.size else 0.0)
-            hi = vmax if vmax is not None else (
-                float(np.nanmax(arr)) if finite.size else 1.0)
-            half = max(abs(lo - midpoint), abs(hi - midpoint))
-            if half > 0:
-                # Symmetric centring on ``midpoint`` (midpoint -> mid colour),
-                # matching R's scales::rescale_mid so both engines colour
-                # identically even when the midpoint sits outside the data.
-                norm = Normalize(vmin=midpoint - half, vmax=midpoint + half)
-                vmin = vmax = None
+        sys.stderr.write("Warning: dashline.shp missing; South China Sea line will be omitted.\n")
+    return china, dashline
 
-    # ---- main figure ------------------------------------------------------
-    fig, ax = plt.subplots(figsize=(width, height))
-    fig.patch.set_alpha(0.0)
-    ax.patch.set_alpha(0.0)
 
-    im = _draw_layer(ax, arr, extent, cmap, norm, vmin, vmax, discrete)
-    china.boundary.plot(ax=ax, color=BORDER_COL, linewidth=0.22)
-    if dashline is not None:
-        dashline.plot(ax=ax, color=BORDER_COL, linewidth=0.30)
+def _list_raster_variables(src):
+    names = []
+    for i in range(1, src.count + 1):
+        v = src.tags(i).get("NETCDF_VARNAME")
+        if v and v not in names:
+            names.append(v)
+    return names
 
-    ax.set_xlim(china_bounds[0], china_bounds[2])
-    ax.set_ylim(china_bounds[1], china_bounds[3])
-    # Latitude-corrected aspect so China keeps true geographic proportions in
-    # EPSG:4326 (matches ggplot2 coord_sf; a plain "equal" aspect stretches it).
-    mean_lat = 0.5 * (china_bounds[1] + china_bounds[3])
-    ax.set_aspect(1.0 / np.cos(np.deg2rad(mean_lat)))
-    ax.axis("off")
-    if title:
-        ax.set_title(title, fontsize=13, fontweight="bold", pad=6)
 
-    # ---- legend / colourbar ----------------------------------------------
-    if discrete:
-        ax.legend(handles=legend_handles, title=legend_title, loc="center left",
-                  bbox_to_anchor=(1.01, 0.5), frameon=False, fontsize=9,
-                  title_fontsize=10)
+def resolve_raster_path(path, variable=None, subdataset=None):
+    """Return an open rasterio dataset plus the resolved GDAL source string."""
+    src = rasterio.open(path)
+    resolved = str(path)
+    subs = src.subdatasets or []
+    if subdataset:
+        if isinstance(subdataset, str) and subdataset.isdigit():
+            idx = int(subdataset) - 1
+            if not 0 <= idx < len(subs):
+                raise SystemExit("--subdataset index out of range: %s" % subdataset)
+            resolved = subs[idx]
+        elif subdataset in subs:
+            resolved = subdataset
+        else:
+            match = [s for s in subs if s.endswith(":" + subdataset) or s.endswith("://" + subdataset)]
+            if len(match) != 1:
+                raise SystemExit("Subdataset '%s' not found. Use --inspect." % subdataset)
+            resolved = match[0]
+        src.close()
+        src = rasterio.open(resolved)
+    elif variable:
+        if subs:
+            match = [s for s in subs if s.endswith(":" + variable) or s.endswith("://" + variable)]
+            if len(match) != 1:
+                raise SystemExit("Variable '%s' not found. Use --inspect." % variable)
+            resolved = match[0]
+        elif src.driver == "netCDF":
+            resolved = 'NETCDF:"%s":%s' % (path, variable)
+        elif src.driver == "HDF5":
+            resolved = 'HDF5:"%s"://%s' % (path, variable)
+        else:
+            raise SystemExit("--variable is not supported for driver %s." % src.driver)
+        src.close()
+        src = rasterio.open(resolved)
+    elif subs:
+        if len(subs) == 1:
+            resolved = subs[0]
+            src.close()
+            src = rasterio.open(resolved)
+        else:
+            variables = _list_raster_variables(src)
+            src.close()
+            raise SystemExit(
+                "Multiple subdatasets/variables found. Use --variable or --subdataset.\n"
+                + "\n".join(subs)
+                + ("\nVariables: " + ", ".join(variables) if variables else "")
+            )
+    return src, resolved
+
+
+def resolve_src_crs(src, src_crs):
+    if src_crs:
+        return CRS.from_user_input(src_crs), "user"
+    if src.crs:
+        return src.crs, "file"
+    tags = src.tags()
+    lat_deg = any(k.startswith("lat") and "degrees_north" in v for k, v in tags.items())
+    lon_deg = any(k.startswith("lon") and "degrees_east" in v for k, v in tags.items())
+    if lat_deg and lon_deg:
+        return CRS.from_epsg(4326), "inferred"
+    raise SystemExit(
+        "Input has no usable CRS. Pass --src-crs (e.g. EPSG:4326) after verifying the data."
+    )
+
+
+def prepare_raster(src, resolved, china_geoms, band, mode, src_nodata, src_crs,
+                   extent, resolution, resampling):
+    west, south, east, north = extent
+    width = int(round((east - west) / resolution))
+    height = int(round((north - south) / resolution))
+    if width <= 0 or height <= 0:
+        raise SystemExit("Target extent/resolution produces an empty grid.")
+    dst_transform = from_origin(west, north, resolution, resolution)
+    dst = np.full((height, width), np.nan, dtype="float32")
+    if band < 1 or band > src.count:
+        raise SystemExit("--band %d out of range 1..%d." % (band, src.count))
+    nodata = src_nodata if src_nodata is not None else src.nodata
+    reproject(
+        source=rasterio.band(src, band),
+        destination=dst,
+        src_transform=src.transform,
+        src_crs=src_crs,
+        src_nodata=nodata,
+        dst_transform=dst_transform,
+        dst_crs="EPSG:4326",
+        dst_nodata=np.nan,
+        resampling=RESAMPLING[resampling],
+    )
+    inside = geometry_mask(china_geoms, out_shape=dst.shape, transform=dst_transform, invert=True)
+    dst[~inside] = np.nan
+    meta = {
+        "input_type": "raster",
+        "resolved_path": resolved,
+        "driver": src.driver,
+        "source_crs": str(src_crs),
+        "source_shape": [src.height, src.width],
+        "source_resolution": [abs(src.transform.a), abs(src.transform.e)],
+        "band": band,
+        "band_count": src.count,
+        "nodata": nodata,
+        "resampling": resampling,
+        "target_extent": list(extent),
+        "target_resolution": resolution,
+        "target_shape": [height, width],
+        "valid_cells": int(np.isfinite(dst).sum()),
+        "total_cells": int(dst.size),
+    }
+    return dst, (west, east, south, north), dst_transform, meta
+
+
+def read_vector(path, layer=None):
+    try:
+        gdf = gpd.read_file(path, layer=layer)
+    except Exception as exc:
+        raise SystemExit("Cannot read vector layer: %s" % exc)
+    if gdf.crs is None:
+        raise SystemExit("Vector layer has no CRS. Provide a georeferenced layer.")
+    if gdf.crs.to_epsg() != 4326:
+        gdf = gdf.to_crs(4326)
+    gdf["geometry"] = gdf.geometry.apply(lambda g: make_valid(g) if not g.is_valid else g)
+    return gdf
+
+
+def continuous_scale(values, limits, clamp, midpoint):
+    warnings = []
+    finite = np.asarray(values, dtype=float)
+    finite = finite[np.isfinite(finite)]
+    if finite.size == 0:
+        raise SystemExit("No valid numeric values to scale.")
+    if limits is not None:
+        vmin, vmax = map(float, limits)
+        if not (math.isfinite(vmin) and math.isfinite(vmax) and vmin < vmax):
+            raise SystemExit("--limits must be finite and MIN < MAX.")
+    elif clamp:
+        vmin, vmax = np.percentile(finite, [2, 98])
+        if vmin == vmax:
+            vmin, vmax = float(finite.min()), float(finite.max())
+            warnings.append("2-98 percentile range was degenerate; fell back to full range.")
     else:
-        cbar = fig.colorbar(im, ax=ax, fraction=0.035, pad=0.02, shrink=0.75)
-        cbar.ax.set_title(legend_title, fontsize=10, loc="left", pad=6)
-        cbar.outline.set_visible(False)
-
-    # ---- South China Sea inset (bottom-right) -----------------------------
-    _add_scs_inset(ax, arr, extent, china, dashline, cmap, norm, vmin, vmax,
-                   discrete)
-
-    fig.tight_layout()
-    os.makedirs(os.path.dirname(os.path.abspath(out_base)), exist_ok=True)
-    png_path = out_base + ".png"
-    pdf_path = out_base + ".pdf"
-    fig.savefig(png_path, dpi=dpi, transparent=True, bbox_inches="tight")
-    fig.savefig(pdf_path, transparent=True, bbox_inches="tight")
-    plt.close(fig)
-    print("  wrote: %s / %s" % (os.path.basename(png_path),
-                                 os.path.basename(pdf_path)))
-    return png_path
+        vmin, vmax = float(finite.min()), float(finite.max())
+    if vmin == vmax:
+        vmin -= 0.5
+        vmax += 0.5
+        warnings.append("Constant data range expanded by +/-0.5 for display.")
+    if midpoint is not None:
+        half = max(abs(vmin - midpoint), abs(vmax - midpoint))
+        if half > 0:
+            norm = Normalize(vmin=midpoint - half, vmax=midpoint + half)
+            return norm, [midpoint - half, midpoint + half], warnings
+    return Normalize(vmin=vmin, vmax=vmax), [vmin, vmax], warnings
 
 
-def _add_scs_inset(ax, arr, extent, china, dashline, cmap, norm, vmin, vmax,
-                   discrete):
-    """Draw the South China Sea inset anchored to the bottom-right corner."""
+def class_scale(values, cdef):
+    arr = np.asarray(values)
+    present = sorted(c for c in cdef["codes"] if np.any(np.isclose(arr, c, equal_nan=False)))
+    if not present:
+        raise SystemExit("None of the defined class codes are present in the data.")
+    idx = [cdef["codes"].index(c) for c in present]
+    colors = [cdef["colors"][i] for i in idx]
+    labels = [cdef["labels"][i] for i in idx]
+    cmap = ListedColormap(colors)
+    bounds = [c - 0.5 for c in present] + [present[-1] + 0.5]
+    norm = BoundaryNorm(bounds, cmap.N)
+    handles = [Patch(facecolor=c, edgecolor="none", label=l) for c, l in zip(colors, labels)]
+    return cmap, norm, handles, present
+
+
+def _draw_raster(ax, arr, extent, cmap, norm):
+    return ax.imshow(arr, extent=extent, origin="upper", cmap=cmap, norm=norm,
+                     interpolation="nearest")
+
+
+def _add_inset_raster(ax, arr, extent, china, dashline, cmap, norm):
     axins = ax.inset_axes([0.80, 0.02, 0.18, 0.30])
     axins.patch.set_alpha(0.0)
-    _draw_layer(axins, arr, extent, cmap, norm, vmin, vmax, discrete)
+    _draw_raster(axins, arr, extent, cmap, norm)
     china.boundary.plot(ax=axins, color=BORDER_COL, linewidth=0.18)
     if dashline is not None:
         dashline.plot(ax=axins, color=BORDER_COL, linewidth=0.25)
     axins.set_xlim(*INSET_XLIM)
     axins.set_ylim(*INSET_YLIM)
-    axins.set_aspect(1.0 / np.cos(np.deg2rad(0.5 * (INSET_YLIM[0] + INSET_YLIM[1]))))
+    axins.set_aspect(1.0 / math.cos(math.radians(0.5 * (INSET_YLIM[0] + INSET_YLIM[1]))))
     axins.set_xticks([])
     axins.set_yticks([])
     for spine in axins.spines.values():
@@ -339,100 +404,439 @@ def _add_scs_inset(ax, arr, extent, china, dashline, cmap, norm, vmin, vmax,
         spine.set_linewidth(0.4)
 
 
-# --------------------------------------------------------------------------
-# CLI
-# --------------------------------------------------------------------------
-def load_basemap(assets_dir):
-    china_shp = os.path.join(assets_dir, "china.shp")
-    dash_shp = os.path.join(assets_dir, "dashline.shp")
-    if not os.path.exists(china_shp):
-        raise SystemExit("china.shp not found under: %s" % assets_dir)
-    china = gpd.read_file(china_shp)
-    if china.crs is None or china.crs.to_epsg() != 4326:
-        china = china.to_crs(4326)
-    dashline = None
-    if os.path.exists(dash_shp):
-        dashline = gpd.read_file(dash_shp)
-        if dashline.crs is None or dashline.crs.to_epsg() != 4326:
-            dashline = dashline.to_crs(4326)
-    return china, dashline
+def _add_inset_vector(ax, gdf, china, dashline, cmap, norm, attribute):
+    axins = ax.inset_axes([0.80, 0.02, 0.18, 0.30])
+    axins.patch.set_alpha(0.0)
+    clip_box = box(INSET_XLIM[0], INSET_YLIM[0], INSET_XLIM[1], INSET_YLIM[1])
+    sub = gdf.clip(clip_box)
+    if len(sub):
+        if attribute:
+            sub.plot(ax=axins, column=attribute, cmap=cmap, norm=norm, legend=False,
+                     edgecolor=BORDER_COL, linewidth=0.18, markersize=4)
+        else:
+            sub.plot(ax=axins, color="#9ECAE1", edgecolor=BORDER_COL, linewidth=0.18, markersize=4)
+    china.boundary.plot(ax=axins, color=BORDER_COL, linewidth=0.18)
+    if dashline is not None:
+        dashline.plot(ax=axins, color=BORDER_COL, linewidth=0.25)
+    axins.set_xlim(*INSET_XLIM)
+    axins.set_ylim(*INSET_YLIM)
+    axins.set_aspect(1.0 / math.cos(math.radians(0.5 * (INSET_YLIM[0] + INSET_YLIM[1]))))
+    axins.set_xticks([])
+    axins.set_yticks([])
+    for spine in axins.spines.values():
+        spine.set_edgecolor(BORDER_COL)
+        spine.set_linewidth(0.4)
+
+
+def _add_decorations(ax, bounds, scale_bar=False, north_arrow=False):
+    west, south, east, north = bounds
+    mean_lat = 0.5 * (south + north)
+    if scale_bar:
+        width_km = (east - west) * 111.32 * math.cos(math.radians(mean_lat))
+        target = width_km / 5.0
+        km = min([100, 200, 500, 1000, 2000, 5000], key=lambda x: abs(x - target))
+        deg = km / (111.32 * math.cos(math.radians(mean_lat)))
+        x0 = west + (east - west) * 0.06
+        y0 = south + (north - south) * 0.06
+        ax.plot([x0, x0 + deg], [y0, y0], color="#15212B", linewidth=1.2)
+        ax.plot([x0, x0], [y0, y0 + (north - south) * 0.01], color="#15212B", linewidth=1.0)
+        ax.plot([x0 + deg, x0 + deg], [y0, y0 + (north - south) * 0.01], color="#15212B", linewidth=1.0)
+        ax.text(x0 + deg / 2, y0 + (north - south) * 0.015, "%d km" % km,
+                ha="center", va="bottom", fontsize=8, color="#15212B")
+    if north_arrow:
+        x = west + (east - west) * 0.06
+        y = north - (north - south) * 0.08
+        ax.annotate("N", xy=(x, y), xytext=(x, y - (north - south) * 0.05),
+                    ha="center", va="center", fontsize=10, fontweight="bold",
+                    color="#15212B", arrowprops=dict(arrowstyle="->", color="#15212B", lw=1.0))
+
+
+def _save(fig, out_base, dpi, opaque):
+    os.makedirs(os.path.dirname(os.path.abspath(out_base)), exist_ok=True)
+    png_path = out_base + ".png"
+    pdf_path = out_base + ".pdf"
+    fig.savefig(png_path, dpi=dpi, transparent=not opaque, bbox_inches="tight",
+                facecolor="white" if opaque else "none")
+    fig.savefig(pdf_path, transparent=not opaque, bbox_inches="tight",
+                facecolor="white" if opaque else "none")
+    plt.close(fig)
+    return png_path, pdf_path
+
+
+def render_raster(arr, extent, china, dashline, out_base, args, cmap, norm,
+                  legend_handles, discrete):
+    bounds = china.total_bounds
+    fig, ax = plt.subplots(figsize=(args.width, args.height))
+    fig.patch.set_alpha(0.0 if not args.opaque else 1.0)
+    ax.patch.set_alpha(0.0 if not args.opaque else 1.0)
+    if args.opaque:
+        fig.patch.set_facecolor("white")
+        ax.patch.set_facecolor("white")
+    im = _draw_raster(ax, arr, extent, cmap, norm)
+    china.boundary.plot(ax=ax, color=BORDER_COL, linewidth=0.22)
+    if dashline is not None:
+        dashline.plot(ax=ax, color=BORDER_COL, linewidth=0.30)
+    ax.set_xlim(bounds[0], bounds[2])
+    ax.set_ylim(bounds[1], bounds[3])
+    mean_lat = 0.5 * (bounds[1] + bounds[3])
+    ax.set_aspect(1.0 / math.cos(math.radians(mean_lat)))
+    ax.axis("off")
+    if args.title:
+        ax.set_title(args.title, fontsize=13, fontweight="bold", pad=6)
+    if args.panel_letter:
+        ax.text(-0.04, 1.04, args.panel_letter, transform=ax.transAxes,
+                fontsize=14, fontweight="bold", va="bottom")
+    if not args.no_legend:
+        if discrete:
+            ax.legend(handles=legend_handles, title=args.legend, loc="center left",
+                      bbox_to_anchor=(1.01, 0.5), frameon=False, fontsize=9,
+                      title_fontsize=10)
+        else:
+            orientation = args.colorbar
+            cbar = fig.colorbar(im, ax=ax, orientation=orientation,
+                                fraction=0.035 if orientation == "vertical" else 0.046,
+                                pad=0.02 if orientation == "vertical" else 0.04,
+                                shrink=0.75)
+            cbar.ax.set_title(args.legend, fontsize=10, loc="left", pad=6)
+            cbar.outline.set_visible(False)
+    _add_inset_raster(ax, arr, extent, china, dashline, cmap, norm)
+    _add_decorations(ax, bounds, args.scale_bar, args.north_arrow)
+    fig.tight_layout()
+    return _save(fig, out_base, args.dpi, args.opaque)
+
+
+def render_vector(gdf, china, dashline, out_base, args, cmap, norm,
+                  legend_handles, discrete, attribute):
+    bounds = china.total_bounds
+    fig, ax = plt.subplots(figsize=(args.width, args.height))
+    fig.patch.set_alpha(0.0 if not args.opaque else 1.0)
+    ax.patch.set_alpha(0.0 if not args.opaque else 1.0)
+    if args.opaque:
+        fig.patch.set_facecolor("white")
+        ax.patch.set_facecolor("white")
+    if attribute:
+        gdf.plot(ax=ax, column=attribute, cmap=cmap, norm=norm, legend=False,
+                 edgecolor=BORDER_COL, linewidth=0.22, markersize=8)
+        mappable = ScalarMappable(norm=norm, cmap=cmap)
+    else:
+        gdf.plot(ax=ax, color="#9ECAE1", edgecolor=BORDER_COL, linewidth=0.22, markersize=8)
+        mappable = None
+    china.boundary.plot(ax=ax, color=BORDER_COL, linewidth=0.22)
+    if dashline is not None:
+        dashline.plot(ax=ax, color=BORDER_COL, linewidth=0.30)
+    ax.set_xlim(bounds[0], bounds[2])
+    ax.set_ylim(bounds[1], bounds[3])
+    mean_lat = 0.5 * (bounds[1] + bounds[3])
+    ax.set_aspect(1.0 / math.cos(math.radians(mean_lat)))
+    ax.axis("off")
+    if args.title:
+        ax.set_title(args.title, fontsize=13, fontweight="bold", pad=6)
+    if args.panel_letter:
+        ax.text(-0.04, 1.04, args.panel_letter, transform=ax.transAxes,
+                fontsize=14, fontweight="bold", va="bottom")
+    if not args.no_legend:
+        if discrete:
+            ax.legend(handles=legend_handles, title=args.legend, loc="center left",
+                      bbox_to_anchor=(1.01, 0.5), frameon=False, fontsize=9,
+                      title_fontsize=10)
+        elif mappable is not None:
+            orientation = args.colorbar
+            cbar = fig.colorbar(mappable, ax=ax, orientation=orientation,
+                                fraction=0.035 if orientation == "vertical" else 0.046,
+                                pad=0.02 if orientation == "vertical" else 0.04,
+                                shrink=0.75)
+            cbar.ax.set_title(args.legend, fontsize=10, loc="left", pad=6)
+            cbar.outline.set_visible(False)
+    _add_inset_vector(ax, gdf, china, dashline, cmap, norm, attribute)
+    _add_decorations(ax, bounds, args.scale_bar, args.north_arrow)
+    fig.tight_layout()
+    return _save(fig, out_base, args.dpi, args.opaque)
+
+
+def inspect_input(path, variable=None, subdataset=None, layer=None):
+    info = {"path": str(path)}
+    try:
+        src = rasterio.open(path)
+    except Exception:
+        gdf = read_vector(path, layer)
+        info.update({
+            "input_type": "vector",
+            "crs": str(gdf.crs),
+            "features": len(gdf),
+            "geometry_types": sorted(set(gdf.geom_type)),
+            "columns": list(gdf.columns),
+            "bounds": [float(x) for x in gdf.total_bounds],
+        })
+        return info
+    with src:
+        resolved = str(path)
+        if variable or subdataset:
+            try:
+                src2, resolved = resolve_raster_path(path, variable, subdataset)
+                src2.close()
+            except SystemExit as exc:
+                info["selection_error"] = str(exc)
+        try:
+            crs, crs_source = resolve_src_crs(src, None)
+        except SystemExit:
+            crs, crs_source = None, "missing"
+        info.update({
+            "input_type": "raster",
+            "resolved_path": resolved,
+            "driver": src.driver,
+            "crs": str(crs) if crs else None,
+            "crs_source": crs_source,
+            "shape": [src.height, src.width],
+            "band_count": src.count,
+            "dtype": str(src.dtypes[0]),
+            "nodata": src.nodata,
+            "bounds": [float(x) for x in src.bounds],
+            "subdatasets": src.subdatasets or [],
+            "variables": _list_raster_variables(src),
+        })
+    return info
 
 
 def print_palettes():
-    """Print every available palette name grouped by family, then exit."""
-    seq = [k for k in THEMES if k not in DIVERGING]
-    div = [k for k in THEMES if k in DIVERGING]
-    print("Nature-grade themes (byte-for-byte identical in Python and R):")
-    print("  sequential :", ", ".join(seq))
-    print("  diverging  :", ", ".join(div), "   (pair with --midpoint)")
-    print("  perceptual :", ", ".join(PERCEPTUAL))
-    print("Semantic keys (auto-picked by variable type):")
-    print(" ", ", ".join(sorted(_PALETTES)))
-    print("Any matplotlib colormap name also works. Add --reverse to flip.")
+    fam = CONFIG["palettes"]["families"]
+    print("Shared palettes (identical LUT in Python and R):")
+    for key in ("sequential", "diverging", "perceptual", "semantic"):
+        print("  %-11s: %s" % (key, ", ".join(fam[key])))
+    print("Diverging palettes pair with --midpoint. Add --reverse to flip.")
+    print("Native engine colormaps may work but are not parity-guaranteed.")
+
+
+def doctor():
+    ok = True
+    print("geo-viz Python doctor")
+    print("  config:", CONFIG_PATH, "OK" if CONFIG_PATH.exists() else "MISSING")
+    ok &= CONFIG_PATH.exists()
+    for mod in ("numpy", "matplotlib", "rasterio", "geopandas", "shapely"):
+        try:
+            __import__(mod)
+            print("  %s: OK" % mod)
+        except ImportError:
+            print("  %s: MISSING" % mod)
+            ok = False
+    assets = HERE.parent / "assets" / "china"
+    for name in ("china.shp", "dashline.shp"):
+        p = assets / name
+        print("  %s: %s" % (name, "OK" if p.exists() else "MISSING"))
+        ok &= p.exists()
+    print("RESULT:", "PASS" if ok else "FAIL")
+    return 0 if ok else 1
 
 
 def parse_args(argv=None):
-    p = argparse.ArgumentParser(
-        description="Render a raster over a China basemap (nine-dash line + SCS inset)."
-    )
-    p.add_argument("--input", help="Input GeoTIFF raster path.")
-    p.add_argument("--output",
-                   help="Output path base (without extension); .png and .pdf are written.")
-    p.add_argument("--title", default="", help="Map title.")
-    p.add_argument("--legend", default="", help="Legend / colourbar title.")
-    p.add_argument("--palette", default="viridis",
-                   help="Theme/semantic key or any matplotlib colormap "
-                        "(run --list-palettes to see them all).")
-    p.add_argument("--reverse", action="store_true",
-                   help="Reverse the chosen palette.")
-    p.add_argument("--midpoint", type=float, default=None,
-                   help="Centre a diverging palette on this value (e.g. 0).")
-    p.add_argument("--list-palettes", action="store_true",
-                   help="List every available palette name and exit.")
-    p.add_argument("--mode", choices=["continuous", "class"], default="continuous",
-                   help="Continuous field or discrete class raster.")
-    p.add_argument("--classes", choices=sorted(CLASS_DEFS), default="clcd",
-                   help="Class definition to use when --mode class.")
-    p.add_argument("--band", type=int, default=1, help="Raster band (1-based).")
-    p.add_argument("--limits", type=float, nargs=2, default=None,
-                   metavar=("MIN", "MAX"), help="Fixed colour limits.")
-    p.add_argument("--clamp", action="store_true",
-                   help="Clamp continuous colour range to the 2-98 percentile.")
-    p.add_argument("--src-nodata", type=float, default=None,
-                   help="Override source nodata value.")
-    default_assets = os.path.join(
-        os.path.dirname(os.path.abspath(__file__)), "..", "assets", "china"
-    )
-    p.add_argument("--assets", default=os.path.normpath(default_assets),
-                   help="Directory containing china.shp / dashline.shp.")
-    p.add_argument("--width", type=float, default=7.0, help="Figure width (inch).")
-    p.add_argument("--height", type=float, default=6.2, help="Figure height (inch).")
-    p.add_argument("--dpi", type=int, default=600, help="PNG resolution.")
+    p = argparse.ArgumentParser(description="Render multi-format geodata over a China basemap.")
+    p.add_argument("--input")
+    p.add_argument("--output")
+    p.add_argument("--title", default="")
+    p.add_argument("--title-file")
+    p.add_argument("--legend", default="")
+    p.add_argument("--palette", default="viridis")
+    p.add_argument("--palette-file")
+    p.add_argument("--reverse", action="store_true")
+    p.add_argument("--midpoint", type=float)
+    p.add_argument("--list-palettes", action="store_true")
+    p.add_argument("--mode", choices=["continuous", "class"], default="continuous")
+    p.add_argument("--classes", default="clcd")
+    p.add_argument("--classes-file")
+    p.add_argument("--band", type=int, default=1)
+    p.add_argument("--variable")
+    p.add_argument("--subdataset")
+    p.add_argument("--layer")
+    p.add_argument("--attribute")
+    p.add_argument("--limits", type=float, nargs=2, metavar=("MIN", "MAX"))
+    p.add_argument("--clamp", action="store_true")
+    p.add_argument("--src-nodata", type=float)
+    p.add_argument("--src-crs")
+    p.add_argument("--target-res", type=float)
+    p.add_argument("--extent", type=float, nargs=4, metavar=("MINX", "MINY", "MAXX", "MAXY"))
+    p.add_argument("--resampling", choices=sorted(RESAMPLING))
+    p.add_argument("--assets", default=str(HERE.parent / "assets" / "china"))
+    p.add_argument("--width", type=float, default=7.0)
+    p.add_argument("--height", type=float, default=6.2)
+    p.add_argument("--dpi", type=int, default=600)
+    p.add_argument("--opaque", action="store_true")
+    p.add_argument("--cjk", action="store_true")
+    p.add_argument("--font")
+    p.add_argument("--legend-file")
+    p.add_argument("--panel-letter")
+    p.add_argument("--colorbar", choices=["vertical", "horizontal"], default="vertical")
+    p.add_argument("--no-legend", action="store_true")
+    p.add_argument("--scale-bar", action="store_true")
+    p.add_argument("--north-arrow", action="store_true")
+    p.add_argument("--manifest")
+    p.add_argument("--no-manifest", action="store_true")
+    p.add_argument("--inspect", action="store_true")
+    p.add_argument("--doctor", action="store_true")
     return p.parse_args(argv)
 
 
 def main(argv=None):
     args = parse_args(argv)
+    if args.doctor:
+        return doctor()
     if args.list_palettes:
         print_palettes()
-        return
+        return 0
+    if args.legend_file:
+        args.legend = Path(args.legend_file).read_text(encoding="utf-8").strip()
+    if args.title_file:
+        args.title = Path(args.title_file).read_text(encoding="utf-8").strip()
+    setup_font(args.cjk, args.font)
+    if args.inspect:
+        if not args.input:
+            raise SystemExit("--inspect requires --input.")
+        print(json.dumps(inspect_input(args.input, args.variable, args.subdataset, args.layer),
+                         ensure_ascii=False, indent=2))
+        return 0
     if not args.input or not args.output:
-        raise SystemExit("--input and --output are required (or use --list-palettes).")
-    if not os.path.exists(args.input):
-        raise SystemExit("Input raster not found: %s" % args.input)
+        raise SystemExit("--input and --output are required (or use --list-palettes/--inspect/--doctor).")
+    if not Path(args.input).exists():
+        raise SystemExit("Input not found: %s" % args.input)
+    extent = tuple(args.extent) if args.extent else DISP_TE
+    if not (extent[0] < extent[2] and extent[1] < extent[3]):
+        raise SystemExit("--extent must be MINX MINY MAXX MAXY with MIN < MAX.")
+    resolution = args.target_res if args.target_res else DISP_RES
+    if resolution <= 0:
+        raise SystemExit("--target-res must be positive.")
+    resampling = args.resampling or ("nearest" if args.mode == "class" else "average")
+    if args.mode == "class" and resampling not in ("nearest", "mode"):
+        raise SystemExit("Class mode requires --resampling nearest or mode.")
+    if args.midpoint is not None and args.palette not in DIVERGING and not args.palette_file:
+        sys.stderr.write("Warning: --midpoint is most meaningful with a diverging palette.\n")
+
     china, dashline = load_basemap(args.assets)
-    china_geoms = list(china.geometry)
-    arr, extent, _ = prepare_raster(
-        args.input, china_geoms, args.band, args.mode, args.src_nodata
-    )
-    if not np.any(np.isfinite(arr)):
-        raise SystemExit("No valid data inside China after masking.")
-    render(
-        arr, extent, china, dashline, args.output, args.title, args.legend,
-        args.palette, args.mode, args.classes, args.limits, args.clamp,
-        args.reverse, args.midpoint, args.width, args.height, args.dpi,
-    )
+    warnings = []
+    cmap, palette_source, pw = resolve_cmap(args.palette, args.reverse, args.palette_file)
+    warnings.extend(pw)
+    manifest = {
+        "skill": "geo-viz",
+        "config_version": CONFIG["version"],
+        "engine": "python",
+        "timestamp": _dt.datetime.now(_dt.timezone.utc).isoformat(),
+        "input": {"path": str(Path(args.input).resolve())},
+        "processing": {"target_crs": "EPSG:4326", "mask": "china"},
+        "scale": {"mode": args.mode, "palette": args.palette, "palette_source": palette_source,
+                  "reverse": args.reverse, "clamp": args.clamp, "midpoint": args.midpoint},
+        "output": {"width": args.width, "height": args.height, "dpi": args.dpi,
+                   "transparent": not args.opaque},
+        "warnings": warnings,
+    }
+
+    try:
+        src, resolved = resolve_raster_path(args.input, args.variable, args.subdataset)
+        is_raster = True
+    except SystemExit:
+        raise
+    except Exception:
+        is_raster = False
+
+    if is_raster:
+        with src:
+            src_crs, crs_source = resolve_src_crs(src, args.src_crs)
+            if crs_source == "inferred":
+                warnings.append("CRS inferred as EPSG:4326 from netCDF coordinate units; verify against source.")
+            arr, extent_img, _, meta = prepare_raster(
+                src, resolved, list(china.geometry), args.band, args.mode,
+                args.src_nodata, src_crs, extent, resolution, resampling)
+            meta["crs_source"] = crs_source
+            manifest["input"].update(meta)
+            manifest["input"]["sha256"] = _sha256(args.input)
+        if not np.any(np.isfinite(arr)):
+            raise SystemExit("No valid data inside China after masking.")
+        if args.mode == "class":
+            cdef = load_classes(args.classes, args.classes_file)
+            cmap, norm, handles, present = class_scale(arr, cdef)
+            manifest["scale"].update({"classes": args.classes_file or args.classes,
+                                      "present_codes": present})
+            legend_handles = handles
+            discrete = True
+            limits = None
+        else:
+            norm, limits, sw = continuous_scale(arr, args.limits, args.clamp, args.midpoint)
+            warnings.extend(sw)
+            manifest["scale"]["limits"] = limits
+            legend_handles = None
+            discrete = False
+        png, pdf = render_raster(arr, extent_img, china, dashline, args.output, args,
+                                 cmap, norm, legend_handles, discrete)
+    else:
+        gdf = read_vector(args.input, args.layer)
+        gdf = gdf.clip(china)
+        if len(gdf) == 0:
+            raise SystemExit("No vector features inside China after clipping.")
+        attribute = args.attribute
+        if attribute and attribute not in gdf.columns:
+            raise SystemExit("--attribute '%s' not found. Columns: %s" % (attribute, list(gdf.columns)))
+        manifest["input"].update({
+            "input_type": "vector",
+            "crs": str(gdf.crs),
+            "features": len(gdf),
+            "geometry_types": sorted(set(gdf.geom_type)),
+            "attribute": attribute,
+            "sha256": _sha256(args.input),
+        })
+        if args.mode == "class":
+            if not attribute:
+                raise SystemExit("Vector class mode requires --attribute and a class definition.")
+            cdef = load_classes(args.classes, args.classes_file)
+            values = gdf[attribute]
+            if values.dtype.kind in "iuf":
+                cmap, norm, handles, present = class_scale(values, cdef)
+            else:
+                labels = list(cdef["labels"])
+                present_labels = sorted(set(values.dropna()) & set(labels))
+                if not present_labels:
+                    raise SystemExit("No vector attribute values match class labels.")
+                idx = [labels.index(l) for l in present_labels]
+                colors = [cdef["colors"][i] for i in idx]
+                cmap = ListedColormap(colors)
+                mapping = {l: i for i, l in enumerate(present_labels)}
+                gdf = gdf.copy()
+                gdf["_geo_viz_class"] = values.map(mapping)
+                attribute = "_geo_viz_class"
+                bounds = [i - 0.5 for i in range(len(present_labels))] + [len(present_labels) - 0.5]
+                norm = BoundaryNorm(bounds, cmap.N)
+                handles = [Patch(facecolor=c, edgecolor="none", label=l)
+                           for c, l in zip(colors, present_labels)]
+                present = present_labels
+            manifest["scale"].update({"classes": args.classes_file or args.classes,
+                                      "present_codes": present})
+            legend_handles = handles
+            discrete = True
+            limits = None
+        elif attribute:
+            values = gdf[attribute].to_numpy(dtype=float)
+            norm, limits, sw = continuous_scale(values, args.limits, args.clamp, args.midpoint)
+            warnings.extend(sw)
+            manifest["scale"]["limits"] = limits
+            legend_handles = None
+            discrete = False
+        else:
+            norm = None
+            cmap = ListedColormap(["#9ECAE1"])
+            legend_handles = None
+            discrete = False
+            limits = None
+            warnings.append("Vector layer drawn without --attribute; no thematic scale applied.")
+        png, pdf = render_vector(gdf, china, dashline, args.output, args, cmap, norm,
+                                 legend_handles, discrete, attribute)
+
+    manifest["output"].update({"png": png, "pdf": pdf})
+    manifest["warnings"] = warnings
+    if not args.no_manifest:
+        mpath = args.manifest or (args.output + ".manifest.json")
+        Path(mpath).write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+        print("  wrote: %s / %s / %s" % (os.path.basename(png), os.path.basename(pdf), os.path.basename(mpath)))
+    else:
+        print("  wrote: %s / %s" % (os.path.basename(png), os.path.basename(pdf)))
+    for w in warnings:
+        sys.stderr.write("Warning: %s\n" % w)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

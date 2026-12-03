@@ -33,7 +33,7 @@ _可复用、可组合、开箱即用的 Agent 技能集合_
 
 | 技能 | 说明 | 引擎 | 状态 |
 |------|------|------|------|
-| [**geo-viz**](skills/geo-viz) | 把栅格数据（GeoTIFF）渲染成出版级中国地图，自动带南海九段线 + 小地图、Nature 级配色、600dpi 透明 PNG + 矢量 PDF | Python / R | ✅ 稳定 |
+| [**geo-viz**](skills/geo-viz) | 多格式地理数据（GeoTIFF / NetCDF / HDF / 矢量图层）中国专题地图：共享 Python/R 配色、可复现 manifest、单图/对照/多面板流程、南海九段线小地图、600dpi PNG + PDF | Python / R | ✅ 稳定 |
 | [**gbif-occ**](skills/gbif-occ) | 从 GBIF 大规模下载物种出现记录：把任意类群（含「鱼类」这类非单一节点的并系群）解析为完整 taxonKey、核查分类学全覆盖、异步全量下载并留存 DOI，出数据展示/分析图，附中国四地淡水鱼一键预设 | R | ✅ 稳定 |
 | [**minimal-scientific-slides**](skills/minimal-scientific-slides) | 学术汇报 PPT 的**内容 + 版式 + 复核**体系：论证先行式标题（ghost deck test）、白底黑字、中文黑体 / 西文 Arial、图占 75% 版面、面板字母 + 规范来源行、中英双语讲稿备注，附自动化断言与四轮目视复核清单 | 文档规范 | ✅ 稳定 |
 | [**serif-academic-deck**](skills/serif-academic-deck) | 数据清点型学术汇报的**衬线克制版式**：全文 Times New Roman、单一藏蓝 + 灰阶层级、发丝线表格替代卡片、固定右栏大数字、无顶栏无页码无装饰；常数量自真实汇报稿，附可复用构建库与双向审计脚本 | Python / 文档规范 | ✅ 稳定 |
@@ -44,7 +44,7 @@ _可复用、可组合、开箱即用的 Agent 技能集合_
 
 ## ⭐ 精选：geo-viz
 
-> 一行命令，把地理栅格数据画成规范、好看、能直接进论文的中国地图。
+> 把实际地理数据画成规范、可复现、能直接进论文的中国地图。
 
 <div align="center">
 <img src="skills/geo-viz/examples/example_soil_ph.png" width="46%" alt="发散配色示例：土壤 pH"/>
@@ -58,14 +58,14 @@ _可复用、可组合、开箱即用的 Agent 技能集合_
 
 **核心能力**
 
-- 🌏 **自动化流程** —— 重投影至 EPSG:4326、按中国边界掩膜、2–98 分位截断防离群值
-- 🧩 **合规底图** —— 中国省界 + 南海九段线，右下角自动生成南海诸岛小地图
-- 🎨 **多套 Nature 级配色任选** —— 顺序 / 发散 / 感知均匀三大类色盲友好主题（`blues`·`spectral`·`viridis`…），另有 20+ 按变量类型自动选色的语义键；`--reverse` 翻转、`--midpoint` 居中发散配色（异常/趋势图利器），`--list-palettes` 一览全部
-- 🎯 **双引擎同色** —— 主题以显式 hex 控制点定义，Python 与 R 渲染出**完全一致**的颜色
-- 📊 **连续 + 离散** —— 连续场自动渐变，分类数据自动图例（CLCD 9 类等）
-- 🖨️ **出版级输出** —— 600dpi 透明 PNG + 矢量 PDF，论文 / PPT 直接用
-- 🔁 **双引擎** —— Python（`rasterio/geopandas/matplotlib`）与 R（`terra/sf/ggplot2`），CLI 参数完全一致
-- 📦 **数据无关** —— 传入你自己的任意 GeoTIFF 即可出图，不依赖任何私有数据集
+- **多格式适配** —— GeoTIFF / NetCDF / HDF / IMG / VRT / ASCII grid 及矢量图层；`--inspect` 先查变量、波段、CRS 与属性，再选择绘制方案
+- **已授权底图** —— 中国省界 + 南海九段线，右下角自动生成南海诸岛小地图
+- **共享配色** —— 44 套色带以同一 256 色查找表驱动 Python/R，逐点一致性测试；顺序 / 发散 / 感知均匀 / 语义键，`--reverse`、`--midpoint`、自定义 palette/class 文件
+- **科研可复现** —— 每次输出 manifest，记录 CRS、重采样、目标网格、Nodata、有效色标范围与警告；`--doctor` 环境预检
+- **场景选择** —— SKILL 内置单图、双面板对照、多面板批量、数据质检、分类图、矢量专题图的选择流程；`compose_panels.py` 支持共用色标
+- **连续 + 离散 + 矢量** —— 连续场、分类栅格、自定义分类、矢量属性专题图
+- **出版级输出** —— 600dpi 透明 PNG + PDF；可选面板字母、横/竖色标、比例尺、指北针、中文字体
+- **双引擎** —— Python（`rasterio/geopandas/matplotlib`）与 R（`terra/sf/ggplot2`），旧 CLI 兼容，新增参数一致
 
 **快速上手**
 

@@ -1,7 +1,14 @@
-# Python dependencies for the geo-viz skill (Python engine).
+# Python runtime dependencies for the geo-viz Python engine and composer.
 # Install with: pip install -r requirements.txt
 rasterio>=1.3
 geopandas>=0.13
 shapely>=2.0
 matplotlib>=3.6
 numpy>=1.23
+
+# Optional: only needed to generate NetCDF test data.
+# netCDF4>=1.6
+
+# R engine requires these R packages (install inside R):
+# terra, sf, ggplot2, scales, jsonlite
+# Optional for --cjk: showtext, sysfonts

@@ -1,115 +1,193 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""End-to-end smoke test for the geo-viz renderers (Python and, if available, R).
-
-Steps:
-  1. Generate synthetic demo rasters (continuous + class).
-  2. Run render_china_map.py for both modes; assert PNG + PDF exist and are non-empty.
-  3. If Rscript is on PATH, run render_china_map.R for both modes and assert outputs.
-
-Exit code 0 = all executed engines passed. R is skipped (not failed) if Rscript
-is unavailable.
-"""
+"""End-to-end tests for geo-viz renderers, formats, validation and composition."""
 from __future__ import annotations
 
+import json
 import os
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-SCRIPTS = os.path.normpath(os.path.join(HERE, "..", "scripts"))
-OUT = os.path.join(HERE, "_out")
+HERE = Path(__file__).resolve().parent
+SCRIPTS = HERE.parent / "scripts"
+OUT = HERE / "_out"
+PY = sys.executable
+R = shutil.which("Rscript")
 
 
-def _assert_outputs(base):
+def run(cmd, expect_ok=True):
+    print("+", " ".join(map(str, cmd)))
+    res = subprocess.run(list(map(str, cmd)), capture_output=True, text=True,
+                         encoding="utf-8", errors="replace")
+    if expect_ok and res.returncode != 0:
+        print(res.stdout)
+        print(res.stderr, file=sys.stderr)
+        return False
+    if not expect_ok and res.returncode == 0:
+        print("  FAIL expected nonzero exit")
+        return False
+    return True
+
+
+def assert_outputs(base):
     ok = True
     for ext in (".png", ".pdf"):
-        path = base + ext
-        if not os.path.exists(path) or os.path.getsize(path) == 0:
+        path = Path(str(base) + ext)
+        if not path.exists() or path.stat().st_size == 0:
             print("  FAIL missing/empty:", path)
             ok = False
-        else:
-            print("  ok  %-40s %8d bytes" % (os.path.basename(path),
-                                             os.path.getsize(path)))
+    manifest = Path(str(base) + ".manifest.json")
+    if manifest.exists():
+        try:
+            json.loads(manifest.read_text(encoding="utf-8"))
+        except Exception as exc:
+            print("  FAIL invalid manifest:", exc)
+            ok = False
     return ok
 
 
-def _run(cmd):
-    print("+", " ".join(cmd))
-    res = subprocess.run(cmd, capture_output=True, text=True,
-                          encoding="utf-8", errors="replace")
-    if res.returncode != 0:
-        print(res.stdout)
-        print(res.stderr, file=sys.stderr)
-    else:
-        if res.stdout.strip():
-            print(res.stdout.strip())
-    return res.returncode == 0
+def gen():
+    ok = run([PY, HERE / "gen_demo_raster.py", "--outdir", OUT])
+    ok &= run([PY, HERE / "gen_demo_formats.py", "--outdir", OUT])
+    return ok
 
 
-def gen_rasters():
-    return _run([sys.executable, os.path.join(HERE, "gen_demo_raster.py"),
-                 "--outdir", OUT])
+def py_render(name, extra):
+    base = OUT / ("py_" + name)
+    ok = run([PY, SCRIPTS / "render_china_map.py", "--output", base, *extra])
+    return ok & assert_outputs(base)
 
 
-def test_python():
-    cont = os.path.join(OUT, "demo_continuous.tif")
-    cls = os.path.join(OUT, "demo_class.tif")
-    passed = True
-    if not _run([sys.executable, os.path.join(SCRIPTS, "render_china_map.py"),
-                 "--input", cont, "--output", os.path.join(OUT, "py_continuous"),
-                 "--title", "Demo Continuous (PY)", "--legend", "degC",
-                 "--palette", "temp", "--clamp"]):
-        passed = False
-    passed &= _assert_outputs(os.path.join(OUT, "py_continuous"))
-    if not _run([sys.executable, os.path.join(SCRIPTS, "render_china_map.py"),
-                 "--input", cls, "--output", os.path.join(OUT, "py_class"),
-                 "--title", "Demo Land Cover (PY)", "--mode", "class",
-                 "--classes", "clcd", "--legend", "Class"]):
-        passed = False
-    passed &= _assert_outputs(os.path.join(OUT, "py_class"))
-    return passed
-
-
-def test_r():
-    if shutil.which("Rscript") is None:
-        print("Rscript not found - skipping R engine test.")
+def r_render(name, extra):
+    if R is None:
         return None
-    cont = os.path.join(OUT, "demo_continuous.tif")
-    cls = os.path.join(OUT, "demo_class.tif")
-    passed = True
-    if not _run(["Rscript", os.path.join(SCRIPTS, "render_china_map.R"),
-                 "--input", cont, "--output", os.path.join(OUT, "r_continuous"),
-                 "--title", "Demo Continuous (R)", "--legend", "degC",
-                 "--palette", "temp", "--clamp"]):
-        passed = False
-    passed &= _assert_outputs(os.path.join(OUT, "r_continuous"))
-    if not _run(["Rscript", os.path.join(SCRIPTS, "render_china_map.R"),
-                 "--input", cls, "--output", os.path.join(OUT, "r_class"),
-                 "--title", "Demo Land Cover (R)", "--mode", "class",
-                 "--classes", "clcd", "--legend", "Class"]):
-        passed = False
-    passed &= _assert_outputs(os.path.join(OUT, "r_class"))
-    return passed
+    base = OUT / ("r_" + name)
+    ok = run([R, SCRIPTS / "render_china_map.R", "--output", base, *extra])
+    return ok & assert_outputs(base)
+
+
+def test_baseline():
+    cont = ["--input", OUT / "demo_continuous.tif", "--title", "Continuous",
+            "--legend", "degC", "--palette", "temp", "--clamp"]
+    cls = ["--input", OUT / "demo_class.tif", "--mode", "class", "--classes", "clcd",
+           "--legend", "Class"]
+    ok = py_render("continuous", cont)
+    ok &= py_render("class", cls)
+    r_ok = r_render("continuous", cont)
+    r_cls = r_render("class", cls)
+    if r_ok is not None:
+        ok &= r_ok
+    if r_cls is not None:
+        ok &= r_cls
+    return ok
+
+
+def test_netcdf():
+    nc = OUT / "demo.nc"
+    if not nc.exists():
+        print("  SKIP netCDF (demo not generated)")
+        return True
+    extra = ["--input", nc, "--variable", "temp", "--band", "1",
+             "--legend", "degC", "--palette", "temp", "--clamp"]
+    ok = py_render("nc", extra)
+    r_ok = r_render("nc", extra)
+    if r_ok is not None:
+        ok &= r_ok
+    inspect = subprocess.run([PY, SCRIPTS / "render_china_map.py", "--input", nc, "--inspect"],
+                             capture_output=True, text=True)
+    if inspect.returncode == 0:
+        info = json.loads(inspect.stdout)
+        ok &= "temp" in info.get("variables", [])
+    else:
+        ok = False
+    return ok
+
+
+def test_vector():
+    vec = OUT / "demo_vector.geojson"
+    extra = ["--input", vec, "--attribute", "value", "--legend", "value",
+             "--palette", "viridis", "--limits", "0", "100"]
+    ok = py_render("vector", extra)
+    r_ok = r_render("vector", extra)
+    if r_ok is not None:
+        ok &= r_ok
+    return ok
+
+
+def test_custom_class():
+    extra = ["--input", OUT / "demo_custom_class.tif", "--mode", "class",
+             "--classes-file", OUT / "classes_custom.json", "--legend", "Region"]
+    ok = py_render("custom_class", extra)
+    r_ok = r_render("custom_class", extra)
+    if r_ok is not None:
+        ok &= r_ok
+    return ok
+
+
+def test_validation():
+    ok = True
+    bad = ["--input", OUT / "demo_continuous.tif", "--output", OUT / "bad_limits",
+           "--limits", "10", "0"]
+    ok &= run([PY, SCRIPTS / "render_china_map.py", *bad], expect_ok=False)
+    if R:
+        ok &= run([R, SCRIPTS / "render_china_map.R", *bad], expect_ok=False)
+    const = ["--input", OUT / "demo_constant.tif", "--palette", "viridis"]
+    ok &= py_render("constant", const)
+    r_ok = r_render("constant", const)
+    if r_ok is not None:
+        ok &= r_ok
+    return ok
+
+
+def test_cjk():
+    extra = ["--input", OUT / "demo_continuous.tif", "--palette", "temp", "--clamp",
+             "--cjk", "--title-file", OUT / "title_zh.txt",
+             "--legend-file", OUT / "legend_zh.txt"]
+    ok = py_render("cjk", extra)
+    r_ok = r_render("cjk", extra)
+    if r_ok is not None:
+        ok &= r_ok
+    return ok
+
+
+def test_compose():
+    a = OUT / "compose_a"
+    b = OUT / "compose_b"
+    common = ["--input", OUT / "demo_continuous.tif", "--palette", "spectral",
+              "--limits", "0", "30", "--no-legend"]
+    ok = run([PY, SCRIPTS / "render_china_map.py", "--output", a, *common])
+    ok &= run([PY, SCRIPTS / "render_china_map.py", "--output", b, *common])
+    out = OUT / "composed_test"
+    ok &= run([PY, SCRIPTS / "compose_panels.py", "--panels", a.with_suffix(".png"),
+               b.with_suffix(".png"), "--manifests",
+               Path(str(a) + ".manifest.json"), Path(str(b) + ".manifest.json"),
+               "--layout", "1x2", "--output", out, "--shared-colorbar", "--legend", "degC"])
+    ok &= assert_outputs(out)
+    return ok
 
 
 def main():
-    print("== geo-viz renderer smoke test ==")
-    if not gen_rasters():
-        print("RESULT: FAIL (raster generation)")
+    print("== geo-viz renderer tests ==")
+    OUT.mkdir(exist_ok=True)
+    if not gen():
+        print("RESULT: FAIL (generation)")
         return 1
-    print("\n-- Python engine --")
-    py_ok = test_python()
-    print("\n-- R engine --")
-    r_ok = test_r()
-
+    results = {
+        "baseline": test_baseline(),
+        "netcdf": test_netcdf(),
+        "vector": test_vector(),
+        "custom_class": test_custom_class(),
+        "validation": test_validation(),
+        "cjk": test_cjk(),
+        "compose": test_compose(),
+    }
     print("\n== summary ==")
-    print("  python:", "PASS" if py_ok else "FAIL")
-    print("  R:     ", "PASS" if r_ok else ("SKIP" if r_ok is None else "FAIL"))
-    failed = (py_ok is False) or (r_ok is False)
-    print("RESULT:", "FAIL" if failed else "PASS")
-    return 1 if failed else 0
+    for k, v in results.items():
+        print("  %-13s %s" % (k, "PASS" if v else "FAIL"))
+    ok = all(results.values())
+    print("RESULT:", "PASS" if ok else "FAIL")
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":
